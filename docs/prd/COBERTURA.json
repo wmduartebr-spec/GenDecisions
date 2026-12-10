@@ -1,0 +1,2482 @@
+{
+  "produto": "GenDecisions",
+  "revisao": "2026-12-09",
+  "metodo": "inventario de arquivos proprios, leitura documental e indexacao estatica por capacidade; nao certifica revisao semantica exaustiva do codigo",
+  "fontes": [
+    {
+      "path": "PRODUCT.md",
+      "sha256": "d5c74e3d0a8a1275b76c427fd102ed32b9ad4819dcef8074d3cdc9375122b56b",
+      "linhas": 205,
+      "classificacao": "especificacao_ou_contexto",
+      "prds": [
+        "PRD-02-alternativas-simulacao.md"
+      ],
+      "justificativa": "Detalhamento/contrato/plano de origem, com status proprio preservado.",
+      "ancoras": [
+        {
+          "linha": 1,
+          "texto": "# GenDecisions"
+        },
+        {
+          "linha": 3,
+          "texto": "## ✅ Composição canônica: reconciliada e confirmada (2026-11-19)"
+        },
+        {
+          "linha": 42,
+          "texto": "## Problem and objective"
+        },
+        {
+          "linha": 58,
+          "texto": "## Audience and roles"
+        },
+        {
+          "linha": 68,
+          "texto": "## Initial release flows"
+        },
+        {
+          "linha": 80,
+          "texto": "## MVP documental"
+        },
+        {
+          "linha": 91,
+          "texto": "## Out of scope"
+        },
+        {
+          "linha": 117,
+          "texto": "## Requirements"
+        },
+        {
+          "linha": 126,
+          "texto": "## Constraints and technical decisions"
+        },
+        {
+          "linha": 140,
+          "texto": "## Assumptions and pending decisions"
+        },
+        {
+          "linha": 150,
+          "texto": "## Acceptance criteria"
+        },
+        {
+          "linha": 162,
+          "texto": "## Next delivery"
+        },
+        {
+          "linha": 202,
+          "texto": "## Maintenance"
+        }
+      ]
+    },
+    {
+      "path": "README.md",
+      "sha256": "a48246fa869ee0895f6b5af0e47fd6cc3d39aac01a6645d858ab77a0f57e8242",
+      "linhas": 43,
+      "classificacao": "especificacao_ou_contexto",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "justificativa": "Detalhamento/contrato/plano de origem, com status proprio preservado.",
+      "ancoras": [
+        {
+          "linha": 1,
+          "texto": "# GenDecisions"
+        },
+        {
+          "linha": 19,
+          "texto": "## Documentação"
+        },
+        {
+          "linha": 32,
+          "texto": "## Próxima entrega"
+        }
+      ]
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "df1e1b0bf535b4b4bf0b55be8565855d8c32c5194fef3a5ba6789d8ab24a09ba",
+      "linhas": 80,
+      "classificacao": "especificacao_ou_contexto",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "justificativa": "Detalhamento/contrato/plano de origem, com status proprio preservado.",
+      "ancoras": [
+        {
+          "linha": 1,
+          "texto": "# GenDecisions"
+        },
+        {
+          "linha": 3,
+          "texto": "## Escopo atual"
+        },
+        {
+          "linha": 42,
+          "texto": "## Fontes canônicas"
+        },
+        {
+          "linha": 58,
+          "texto": "## Comandos canônicos"
+        },
+        {
+          "linha": 69,
+          "texto": "## Acordos de trabalho"
+        }
+      ]
+    },
+    {
+      "path": "CLAUDE.md",
+      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "linhas": 1,
+      "classificacao": "especificacao_ou_contexto",
+      "prds": [
+        "PRD-00-visao-geral.md"
+      ],
+      "justificativa": "Detalhamento/contrato/plano de origem, com status proprio preservado.",
+      "ancoras": []
+    },
+    {
+      "path": "adr/0001-gendecisions-modulo-funcional-dependencias-sincronas-event-fabric-assincrono.md",
+      "sha256": "030bf0785518693456c3ed8b76e46337b66dfb84d3a8759371c6d7f1670f9ace",
+      "linhas": 441,
+      "classificacao": "decisao",
+      "prds": [
+        "PRD-01-objeto-evidencia.md",
+        "PRD-02-alternativas-simulacao.md"
+      ],
+      "justificativa": "Conservar status e supersessoes na fonte; proposta nao e regra aceita.",
+      "ancoras": [
+        {
+          "linha": 1,
+          "texto": "# ADR-0001 — GenDecisions é módulo funcional; dependências síncronas GenCore0+GenAKLmm+GenLLMGwy; GenEvent-Fabric nunca tocado diretamente"
+        },
+        {
+          "linha": 21,
+          "texto": "## Contexto"
+        },
+        {
+          "linha": 45,
+          "texto": "## Decisão"
+        },
+        {
+          "linha": 197,
+          "texto": "## Alternativas consideradas"
+        },
+        {
+          "linha": 219,
+          "texto": "## Consequências"
+        },
+        {
+          "linha": 242,
+          "texto": "## Fontes e data da pesquisa"
+        },
+        {
+          "linha": 259,
+          "texto": "## Parecer externo"
+        },
+        {
+          "linha": 275,
+          "texto": "## Homologação rasa"
+        }
+      ]
+    },
+    {
+      "path": "adr/0002-fronteira-persistencia-decisao-aprendizado.md",
+      "sha256": "7b62c2e94b5a1b79961ab18324c9432b50f38b7fea44b8370aac4633dd749d06",
+      "linhas": 65,
+      "classificacao": "decisao",
+      "prds": [
+        "PRD-04-registro-aprendizado.md"
+      ],
+      "justificativa": "Conservar status e supersessoes na fonte; proposta nao e regra aceita.",
+      "ancoras": [
+        {
+          "linha": 1,
+          "texto": "# ADR-0002 — Fronteira entre persistência decisória, Evento de Decisão e aprendizado"
+        },
+        {
+          "linha": 9,
+          "texto": "## Contexto"
+        },
+        {
+          "linha": 17,
+          "texto": "## Decisão"
+        },
+        {
+          "linha": 24,
+          "texto": "## Alternativas consideradas"
+        },
+        {
+          "linha": 30,
+          "texto": "## Consequências"
+        },
+        {
+          "linha": 37,
+          "texto": "## Fontes e data da pesquisa"
+        },
+        {
+          "linha": 45,
+          "texto": "## Parecer externo"
+        },
+        {
+          "linha": 50,
+          "texto": "## Homologação rasa"
+        }
+      ]
+    },
+    {
+      "path": "docs/architecture.md",
+      "sha256": "47e72b6dfe3ec88c0bbbe2de1da5c64dc0b46dd1e498601b7eef516901cad35f",
+      "linhas": 151,
+      "classificacao": "especificacao_ou_contexto",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "justificativa": "Detalhamento/contrato/plano de origem, com status proprio preservado.",
+      "ancoras": [
+        {
+          "linha": 1,
+          "texto": "# Arquitetura do GenDecisions"
+        },
+        {
+          "linha": 7,
+          "texto": "## 1. Identidade"
+        },
+        {
+          "linha": 19,
+          "texto": "## 2. Módulo funcional, não Core"
+        },
+        {
+          "linha": 32,
+          "texto": "## 3. Dependências diretas síncronas"
+        },
+        {
+          "linha": 50,
+          "texto": "## 4. GenEvent-Fabric: GenDecisions nunca o toca, direto ou indireto"
+        },
+        {
+          "linha": 84,
+          "texto": "## 5. As seis fronteiras do MCE aplicadas ao GenDecisions"
+        },
+        {
+          "linha": 99,
+          "texto": "## 6. Fluxo de uma decisão (textual)"
+        },
+        {
+          "linha": 122,
+          "texto": "## 7. GenCore1/GenCore2: domínios de persistência distintos, não dependência (ADR-0002)"
+        }
+      ]
+    },
+    {
+      "path": "docs/quality.md",
+      "sha256": "caf8a718ce2ee0de24e01f425a9122b7436cf0954af164df8b6bdb8d7eb571df",
+      "linhas": 48,
+      "classificacao": "especificacao_ou_contexto",
+      "prds": [
+        "PRD-02-alternativas-simulacao.md"
+      ],
+      "justificativa": "Detalhamento/contrato/plano de origem, com status proprio preservado.",
+      "ancoras": [
+        {
+          "linha": 1,
+          "texto": "# Qualidade — critério de \"pronto\" para este commit documental"
+        },
+        {
+          "linha": 5,
+          "texto": "## Checklist mecânico"
+        },
+        {
+          "linha": 24,
+          "texto": "## Checklist de honestidade do conteúdo"
+        },
+        {
+          "linha": 36,
+          "texto": "## O que este commit explicitamente não tenta provar"
+        }
+      ]
+    },
+    {
+      "path": "docs/design.md",
+      "sha256": "14c8b29b7a63685d839eff298c8be1a8d51872b0935e01833d7da606f8f628dc",
+      "linhas": 229,
+      "classificacao": "especificacao_ou_contexto",
+      "prds": [
+        "PRD-01-objeto-evidencia.md",
+        "PRD-02-alternativas-simulacao.md"
+      ],
+      "justificativa": "Detalhamento/contrato/plano de origem, com status proprio preservado.",
+      "ancoras": [
+        {
+          "linha": 1,
+          "texto": "# Direção de design do GenDecisions"
+        },
+        {
+          "linha": 13,
+          "texto": "## Objeto de Decisão e Decision Memo (estruturas de dados, não schema formal)"
+        },
+        {
+          "linha": 62,
+          "texto": "## O pipeline de 9 passos (documento-fonte, Parte E §21)"
+        },
+        {
+          "linha": 67,
+          "texto": "### Passo 1 — Formalizar"
+        },
+        {
+          "linha": 72,
+          "texto": "### Passo 2 — Recuperar evidência governada"
+        },
+        {
+          "linha": 77,
+          "texto": "### Passo 3 — Pontuar evidência"
+        },
+        {
+          "linha": 82,
+          "texto": "### Passo 4 — Encontrar precedentes"
+        },
+        {
+          "linha": 87,
+          "texto": "### Passo 5 — Gerar alternativas"
+        },
+        {
+          "linha": 92,
+          "texto": "### Passo 6 — Prever e simular"
+        },
+        {
+          "linha": 98,
+          "texto": "### Passo 7 — Calcular valor esperado"
+        },
+        {
+          "linha": 104,
+          "texto": "### Passo 8 — Produzir Decision Memo"
+        },
+        {
+          "linha": 110,
+          "texto": "### Passo 9 — Registrar e aprender"
+        },
+        {
+          "linha": 144,
+          "texto": "## Família de modelos de Data Science (Passo 6; documento-fonte §22 — HIPÓTESE INICIAL)"
+        },
+        {
+          "linha": 163,
+          "texto": "## Modelos de cálculo da decisão (Passo 7; documento-fonte §23 — HIPÓTESE INICIAL)"
+        },
+        {
+          "linha": 195,
+          "texto": "## Exemplo numérico (preservado do documento-fonte, Anexo D)"
+        },
+        {
+          "linha": 203,
+          "texto": "## Roadmap (documento-fonte §30)"
+        },
+        {
+          "linha": 210,
+          "texto": "## Anti-padrões aplicáveis ao GenDecisions (documento-fonte §30)"
+        },
+        {
+          "linha": 225,
+          "texto": "## O que falta para sair de \"hipótese inicial\""
+        }
+      ]
+    },
+    {
+      "path": "docs/despachos/VEREDITO-ADR-0001-2026-11-28-RODADA8.md",
+      "sha256": "3154fd3098720532be077f163e624fffcc85c5c58051bcd5f1c6401182b484b0",
+      "linhas": 184,
+      "classificacao": "evidencia_historica",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "justificativa": "Parecer/evidencia restrito ao candidato e recorte original; nao transferido ao checkout.",
+      "ancoras": [
+        {
+          "linha": 1,
+          "texto": "# Veredito de homologação independente, rodada 8: ADR-0001 do GenDecisions"
+        },
+        {
+          "linha": 9,
+          "texto": "## Veredito"
+        },
+        {
+          "linha": 25,
+          "texto": "## Ambiente e âncoras de instante"
+        },
+        {
+          "linha": 42,
+          "texto": "### GenCore0, conferido diretamente"
+        },
+        {
+          "linha": 56,
+          "texto": "## Verificações mecânicas reproduzidas"
+        },
+        {
+          "linha": 69,
+          "texto": "### Regex de classe das rodadas 4/5/6 (reproduzidos)"
+        },
+        {
+          "linha": 79,
+          "texto": "## Achados"
+        },
+        {
+          "linha": 81,
+          "texto": "### ALTO"
+        },
+        {
+          "linha": 85,
+          "texto": "### MÉDIO"
+        },
+        {
+          "linha": 126,
+          "texto": "### BAIXO"
+        },
+        {
+          "linha": 140,
+          "texto": "## Pergunta 4: a ADR confunde \"audience aberta\" com \"Verify coberto\"?"
+        },
+        {
+          "linha": 152,
+          "texto": "## Pergunta 5: consistência interna do adendo"
+        },
+        {
+          "linha": 160,
+          "texto": "## Critério para HOMOLOGAR na rodada 9"
+        },
+        {
+          "linha": 168,
+          "texto": "## Alerta de rodadas (`homologacao-limite-de-rodadas.md`)"
+        },
+        {
+          "linha": 178,
+          "texto": "## Limites deste parecer"
+        }
+      ]
+    },
+    {
+      "path": "docs/despachos/VEREDITO-ADR-0001-2026-11-28-RODADA9.md",
+      "sha256": "f9d5e7b2416264dfc3f9b0e0ce1c869f10aa0b51ef67ea4e17ff0b2f09802e73",
+      "linhas": 190,
+      "classificacao": "evidencia_historica",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "justificativa": "Parecer/evidencia restrito ao candidato e recorte original; nao transferido ao checkout.",
+      "ancoras": [
+        {
+          "linha": 1,
+          "texto": "# Veredito de homologação independente, rodada 9: ADR-0001 do GenDecisions"
+        },
+        {
+          "linha": 8,
+          "texto": "## Veredito"
+        },
+        {
+          "linha": 20,
+          "texto": "## Âncoras de instante"
+        },
+        {
+          "linha": 37,
+          "texto": "## GenCore0, conferido diretamente (27/11 ~01:40)"
+        },
+        {
+          "linha": 51,
+          "texto": "## Verificações mecânicas reproduzidas"
+        },
+        {
+          "linha": 65,
+          "texto": "### Regex de classe"
+        },
+        {
+          "linha": 80,
+          "texto": "## Conferência dos achados da rodada 8"
+        },
+        {
+          "linha": 95,
+          "texto": "| R7-B01, citação entre aspas | Corrigido | `adr/0001:120` e `gendecisions.md:187` marcam \"paráfrase, não citação literal\". |"
+        },
+        {
+          "linha": 96,
+          "texto": "| R7-B02, nota de Reabertura | Corrigido | `:374-377` sem o gatilho removido e sem hash. O hash vigente fica só em `:398`, e confere. |"
+        },
+        {
+          "linha": 97,
+          "texto": "| R7-B03, \"que\" faltando | Corrigido | `:118-119`, \"o GenCore0 confirmou que isso é o mecanismo certo\". |"
+        },
+        {
+          "linha": 98,
+          "texto": "| R7-B04, data futura na spec | Corrigido na spec | Não há `2026-11-28` na spec. A mesma classe reaparece na ADR: ver R8-B02. |"
+        },
+        {
+          "linha": 99,
+          "texto": "| R7-B05, gatilho original não marcado | Corrigido | `:107-108`: \"Gatilho de revisão original (já disparado em 2026-11-27 — ver 'Atualização' abaixo, substituído por um gatilho novo lá)\". |"
+        },
+        {
+          "linha": 101,
+          "texto": "## Pergunta 6: consistência do critério único de fechamento (§13)"
+        },
+        {
+          "linha": 110,
+          "texto": "## Achados"
+        },
+        {
+          "linha": 112,
+          "texto": "### ALTO"
+        },
+        {
+          "linha": 116,
+          "texto": "### MÉDIO"
+        },
+        {
+          "linha": 140,
+          "texto": "### BAIXO"
+        },
+        {
+          "linha": 150,
+          "texto": "## Pergunta 8: um leitor sem histórico entende o estado atual?"
+        },
+        {
+          "linha": 166,
+          "texto": "## Critério para HOMOLOGAR na rodada 10"
+        },
+        {
+          "linha": 174,
+          "texto": "## Alerta de rodadas (`homologacao-limite-de-rodadas.md`)"
+        },
+        {
+          "linha": 184,
+          "texto": "## Limites deste parecer"
+        }
+      ]
+    },
+    {
+      "path": "docs/despachos/VEREDITO-ADR-0001-2026-11-26-RODADA5.md",
+      "sha256": "65192d16c320440a520f2ba18bf4d7502874ed6573a83b3d60ce6ae1a16d530a",
+      "linhas": 192,
+      "classificacao": "evidencia_historica",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "justificativa": "Parecer/evidencia restrito ao candidato e recorte original; nao transferido ao checkout.",
+      "ancoras": [
+        {
+          "linha": 1,
+          "texto": "# Veredito de homologação independente, rodada 5: ADR-0001 do GenDecisions"
+        },
+        {
+          "linha": 8,
+          "texto": "## Veredito"
+        },
+        {
+          "linha": 16,
+          "texto": "## Ambiente e âncoras de instante"
+        },
+        {
+          "linha": 45,
+          "texto": "## Verificações mecânicas reproduzidas"
+        },
+        {
+          "linha": 60,
+          "texto": "### Varredura de classe, reproduzida (não aceitei a alegação da ADR)"
+        },
+        {
+          "linha": 98,
+          "texto": "## Confirmação achado a achado da rodada 4"
+        },
+        {
+          "linha": 107,
+          "texto": "| R3-B01: referência a gatilho removido; sem gatilho novo | **PARCIAL** | Gatilho novo explícito em `adr/0001:106-109`, com dois disparadores (a)/(b): **corrigido**. Mas `:94-95` agora diz que o gatilho antigo está \"acima, no parágrafo anterior: 'quando o GenCore0 taggear uma release de `DecisaoAssinadaDoPdp`'\", e esse texto **não existe** no parágrafo anterior (`:83-91`) nem em nenhum lugar do arquivo. `grep -n taggear` só encontra a própria `:95`. Ver R4-B01. |"
+        },
+        {
+          "linha": 108,
+          "texto": "| R3-B02: `design.md:36` | **CORRIGIDO** | `design.md:35-40` traz `v0.2.0`, a audience fechada e os dois caminhos (emenda da ADR-0045 ou camada §2.11), \"nenhum dos dois está decidido\". Confere. |"
+        },
+        {
+          "linha": 109,
+          "texto": "| R3-B03: `PRODUCT.md` com contagem errada e \"veredito não recebido\" | **PARCIAL** | `:153` \"13 cenários RED\": confere (C01-C13 em `spec:93-107`). O \"veredito ainda não recebido\" saiu. **Mas** `:157-158` diz \"4 rodadas de homologação independente já recebidas e **registradas em `docs/despachos/`**\", e há 3 pareceres em `docs/despachos/` (24/11, RODADA2, RODADA4). O parecer da rodada 1 (21/11) não está lá nem em outro lugar do repositório (`find -iname '*veredito*'`). Ver R4-B02. |"
+        },
+        {
+          "linha": 110,
+          "texto": "| R3-B04: \"pronta para RED\" × \"ainda não começou\"; `:8` sem ADR-0002 | **CORRIGIDO** | `spec:8` \"Origem: DP-001, ADR-0001, ADR-0002\". `spec:111-116` explica que o estado do cabeçalho descreve só a lane \"Spec\" da matriz §11 e que a lane RED ainda não começou. A contradição virou uma distinção explícita, o que é aceitável. |"
+        },
+        {
+          "linha": 111,
+          "texto": "| R3-B05: `spec:109-110` \"contratos reais não existem\" | **CORRIGIDO** | `spec:113-115` agora diz \"nenhum dos dois publicou contrato no formato que o GenDecisions consome\". Resíduo informativo: para o GenCore0, \"o formato que o GenDecisions consome\" ainda não está decidido (embarcar a biblioteca dispensaria o mock). Não reabro como achado. |"
+        },
+        {
+          "linha": 112,
+          "texto": "| R3-B06: placeholder `<referência real>` | **NÃO CORRIGIDO** (BAIXO, persistente) | Agora em `spec:116`. Pela letra de `quality.md:16-20` (\"fora de blocos de código\"), continua sendo violação; é inline code, não bloco. |"
+        },
+        {
+          "linha": 115,
+          "texto": "## Achados novos ou remanescentes"
+        },
+        {
+          "linha": 117,
+          "texto": "### ALTO"
+        },
+        {
+          "linha": 121,
+          "texto": "### MÉDIO"
+        },
+        {
+          "linha": 138,
+          "texto": "### BAIXO"
+        },
+        {
+          "linha": 147,
+          "texto": "### Afirmações novas conferidas e confirmadas (sem achado)"
+        },
+        {
+          "linha": 154,
+          "texto": "## O que precisaria mudar"
+        },
+        {
+          "linha": 167,
+          "texto": "## Alerta de rodadas (`homologacao-limite-de-rodadas.md`)"
+        },
+        {
+          "linha": 175,
+          "texto": "| R4-M01 (5 pontos) | texto normativo | **já existia**: `PRODUCT.md:94-97`, `spec:126`, `spec:162-165` e `adr:134-137` são anteriores à rodada 4, e `design:214` foi aceita isolada na R4 | R3-M02 |"
+        },
+        {
+          "linha": 176,
+          "texto": "| R4-B01 | narrativa de correção | **veio da correção desta rodada** | ponteiro para texto removido (mesma classe do R3-B01) |"
+        },
+        {
+          "linha": 177,
+          "texto": "| R4-B02 | estado do processo | parcialmente da correção (a frase nova é imprecisa) | R3-B03 |"
+        },
+        {
+          "linha": 178,
+          "texto": "| R4-B03 | evidência de verificação | **veio da correção desta rodada** | alegação de verificação mais forte que a saída real (parente do R3-A01 \"corrigido sem verificar\") |"
+        },
+        {
+          "linha": 179,
+          "texto": "| R4-B04, R4-B05 | estado desatualizado | já existia | alvo em movimento / desatualização |"
+        },
+        {
+          "linha": 186,
+          "texto": "## Limites deste parecer"
+        }
+      ]
+    },
+    {
+      "path": "docs/despachos/VEREDITO-ADR-0001-2026-11-26-RODADA4.md",
+      "sha256": "2b6bd2d09296a4c2065dbe7ad40e50739e79155b15e181f7fec37d7ff50c62d1",
+      "linhas": 150,
+      "classificacao": "evidencia_historica",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "justificativa": "Parecer/evidencia restrito ao candidato e recorte original; nao transferido ao checkout.",
+      "ancoras": [
+        {
+          "linha": 1,
+          "texto": "# Veredito de homologação independente, rodada 4: ADR-0001 do GenDecisions"
+        },
+        {
+          "linha": 8,
+          "texto": "## Veredito"
+        },
+        {
+          "linha": 16,
+          "texto": "## Ambiente e âncoras de instante"
+        },
+        {
+          "linha": 44,
+          "texto": "## Verificações mecânicas reproduzidas"
+        },
+        {
+          "linha": 57,
+          "texto": "## Confirmação achado a achado da rodada 3"
+        },
+        {
+          "linha": 65,
+          "texto": "| R2-B02 (BAIXO): caminho errado da ADR-0026 | **CORRIGIDO** | `adr/0001:86` e `:192` usam `docs/adrs/ADR-0026-pdp-em-camadas.md`. Uma busca por `adr/0026` em todo o repositório (sem `despachos/` e `sources/`) dá 0 ocorrências. A citação \"§2.5, deny-overrides\" (`:86-87`) continua igual à de `INTEGRACAO.md:880`, que a rodada 3 aceitou. |"
+        },
+        {
+          "linha": 66,
+          "texto": "| R2-B06 (BAIXO): \"pronta para RED\" × \"draft\" | **NÃO CORRIGIDO** | A palavra \"draft\" saiu, mas a contradição continua. `gendecisions.md:4` diz \"**Versão/estado:** pronta para RED\", e `gendecisions.md:111-114` diz \"a transição para 'pronta para RED' exige rodar cada um contra uma implementação real\", ou seja, que a spec ainda não está nesse estado. O cabeçalho `:8` (\"Origem: DP-001, ADR-0001\") também continua sem a ADR-0002. Não é inconsistência nova, mas a correção pedida não aconteceu. A ADR não alega ter corrigido este item (`:236` só cita a ADR-0026), mas o pedido desta rodada o tratava como resolvido. |"
+        },
+        {
+          "linha": 67,
+          "texto": "| R2-B07 (BAIXO): critério do grep impossível de atingir | **CORRIGIDO** | `quality.md:16-20` agora exclui `docs/despachos/` e justifica a exclusão. |"
+        },
+        {
+          "linha": 68,
+          "texto": "| R2-M01 (MÉDIO): derivados com a premissa falsa | **CORRIGIDO no fato principal, com resíduos** | `gendecisions.md:48-49`, `design.md:120-124`, `quality.md:38-44`, `README.md:11-15`, `PRODUCT.md:164-167` agora distinguem \"PDP como biblioteca / serviço web+MCP existe\" de \"contrato HTTP/OpenAPI nomeado não existe\", e isso confere com o que encontrei. Resíduos: `design.md:36` (R3-B02) e a moldura \"HTTP\" (R3-M02, achado novo introduzido pela propagação). |"
+        },
+        {
+          "linha": 69,
+          "texto": "| R2-M02 (MÉDIO, processo): sem varredura da classe | **NÃO CUMPRIDO** | Um `grep -n \"único contrato\"` teria encontrado `adr/0001:189`, e um `grep -n \"DecisaoAssinadaDoPdp\"` teria encontrado `gendecisions.md:179`. A rodada 3 citou as duas linhas. Pela terceira vez, o mesmo padrão: a instância é corrigida e a classe fica. |"
+        },
+        {
+          "linha": 75,
+          "texto": "## Achados novos ou remanescentes"
+        },
+        {
+          "linha": 77,
+          "texto": "### ALTO"
+        },
+        {
+          "linha": 86,
+          "texto": "### MÉDIO"
+        },
+        {
+          "linha": 107,
+          "texto": "### BAIXO"
+        },
+        {
+          "linha": 119,
+          "texto": "### Afirmações novas conferidas e confirmadas (sem achado)"
+        },
+        {
+          "linha": 125,
+          "texto": "## O que precisaria mudar"
+        },
+        {
+          "linha": 137,
+          "texto": "## Alerta de rodadas (`homologacao-limite-de-rodadas.md`)"
+        },
+        {
+          "linha": 144,
+          "texto": "## Limites deste parecer"
+        }
+      ]
+    },
+    {
+      "path": "docs/despachos/VEREDITO-ADR-0001-0002-2026-11-24.md",
+      "sha256": "d3099f976cd84dc1ec792501a43c3102000fa1c7a9d800a00f058aa0fd46a7be",
+      "linhas": 266,
+      "classificacao": "evidencia_historica",
+      "prds": [
+        "PRD-04-registro-aprendizado.md"
+      ],
+      "justificativa": "Parecer/evidencia restrito ao candidato e recorte original; nao transferido ao checkout.",
+      "ancoras": [
+        {
+          "linha": 1,
+          "texto": "# Veredito de homologação independente: ADR-0001 e ADR-0002 do GenDecisions"
+        },
+        {
+          "linha": 8,
+          "texto": "## Vereditos"
+        },
+        {
+          "linha": 15,
+          "texto": "## Limitação do ambiente: sem controle de versão"
+        },
+        {
+          "linha": 19,
+          "texto": "### mtimes dos arquivos lidos: GenDecisions"
+        },
+        {
+          "linha": 37,
+          "texto": "### mtimes dos arquivos lidos: outros projetos (base `/Users/wduarte/Projetos DEV/`)"
+        },
+        {
+          "linha": 59,
+          "texto": "## Verificações mecânicas reproduzidas"
+        },
+        {
+          "linha": 76,
+          "texto": "## Verificação das citações cruzadas (o que bate)"
+        },
+        {
+          "linha": 99,
+          "texto": "## Achados: ADR-0001"
+        },
+        {
+          "linha": 101,
+          "texto": "### ALTO"
+        },
+        {
+          "linha": 116,
+          "texto": "### MÉDIO"
+        },
+        {
+          "linha": 153,
+          "texto": "### BAIXO"
+        },
+        {
+          "linha": 179,
+          "texto": "## Achados: ADR-0002"
+        },
+        {
+          "linha": 181,
+          "texto": "### MÉDIO"
+        },
+        {
+          "linha": 194,
+          "texto": "### BAIXO"
+        },
+        {
+          "linha": 213,
+          "texto": "## Achados transversais (honestidade e checklist do `docs/quality.md`)"
+        },
+        {
+          "linha": 231,
+          "texto": "## Consistência interna: o adendo contra os itens 1 a 4"
+        },
+        {
+          "linha": 241,
+          "texto": "## O que precisaria mudar para cada ADR sair do veredito atual"
+        },
+        {
+          "linha": 254,
+          "texto": "## Limites deste parecer (o que ele NÃO cobre)"
+        }
+      ]
+    },
+    {
+      "path": "docs/despachos/VEREDITO-ADR-0001-0002-2026-11-26-RODADA2.md",
+      "sha256": "3bbedefe77e89073ec0213fcca9ad7812b671cf3b2d86d3882f880a957b496c8",
+      "linhas": 171,
+      "classificacao": "evidencia_historica",
+      "prds": [
+        "PRD-04-registro-aprendizado.md"
+      ],
+      "justificativa": "Parecer/evidencia restrito ao candidato e recorte original; nao transferido ao checkout.",
+      "ancoras": [
+        {
+          "linha": 1,
+          "texto": "# Veredito de homologação independente, rodada 2: ADR-0001 e ADR-0002 do GenDecisions"
+        },
+        {
+          "linha": 8,
+          "texto": "## Vereditos"
+        },
+        {
+          "linha": 15,
+          "texto": "## Ambiente e âncoras de instante"
+        },
+        {
+          "linha": 42,
+          "texto": "## Verificações mecânicas reproduzidas"
+        },
+        {
+          "linha": 61,
+          "texto": "## Confirmação achado a achado da rodada 1"
+        },
+        {
+          "linha": 65,
+          "texto": "### ADR-0001"
+        },
+        {
+          "linha": 79,
+          "texto": "### ADR-0002"
+        },
+        {
+          "linha": 91,
+          "texto": "## Achados novos ou remanescentes: ADR-0001"
+        },
+        {
+          "linha": 93,
+          "texto": "### ALTO"
+        },
+        {
+          "linha": 111,
+          "texto": "### MÉDIO"
+        },
+        {
+          "linha": 130,
+          "texto": "### BAIXO"
+        },
+        {
+          "linha": 140,
+          "texto": "## Achados novos ou remanescentes: ADR-0002"
+        },
+        {
+          "linha": 147,
+          "texto": "## O que precisaria mudar"
+        },
+        {
+          "linha": 159,
+          "texto": "## Limites deste parecer"
+        }
+      ]
+    },
+    {
+      "path": "docs/despachos/VEREDITO-ADR-0001-2026-11-28-RODADA10.md",
+      "sha256": "9cd80ec2a5723343565a23942d2b770e39e9a53b56c4788b810c0554aff5899d",
+      "linhas": 201,
+      "classificacao": "evidencia_historica",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "justificativa": "Parecer/evidencia restrito ao candidato e recorte original; nao transferido ao checkout.",
+      "ancoras": [
+        {
+          "linha": 1,
+          "texto": "# Veredito de homologação independente, rodada 10: ADR-0001 do GenDecisions"
+        },
+        {
+          "linha": 8,
+          "texto": "## Veredito"
+        },
+        {
+          "linha": 20,
+          "texto": "## Âncoras de instante"
+        },
+        {
+          "linha": 37,
+          "texto": "## GenCore0, conferido diretamente (27/11 ~01:50)"
+        },
+        {
+          "linha": 48,
+          "texto": "## Verificações mecânicas reproduzidas"
+        },
+        {
+          "linha": 64,
+          "texto": "## Enumeração `ADR-0045|PdpPort` (passo 3)"
+        },
+        {
+          "linha": 85,
+          "texto": "### Varredura complementar, pela união dos regex das rodadas 4 a 9"
+        },
+        {
+          "linha": 95,
+          "texto": "## Conferência dos achados da rodada 9"
+        },
+        {
+          "linha": 102,
+          "texto": "| R8-B01, `PRODUCT.md:166-173` \"7 rodadas [...] homologadas no conteúdo\" | **NÃO corrigido** | O texto não mudou e não consta da lista de BAIXO que a Homologação rasa dá como corrigidos (`:418-421`), então o registro não alega a correção. Continua BAIXO: ver R9-B03. |"
+        },
+        {
+          "linha": 103,
+          "texto": "| R8-B02, \"Oitava rodada, 2026-11-28\" | **Corrigido** | `:391` diz \"Oitava rodada, 2026-11-27\". A mesma classe reaparece em `:70` e `:412` (R9-B01). |"
+        },
+        {
+          "linha": 104,
+          "texto": "| R8-B03, `VerificadorDeDecisao` | **Corrigido** | `:154-155`: `AssinadorDeDecisao` \"para compor e assinar\". Confere com `decisao_assinada.py:224` e com `ADR-0045:36`. |"
+        },
+        {
+          "linha": 105,
+          "texto": "| R8-B04, \"nenhuma ocorrência\" de neurosimbólico | **Corrigido** | `gendecisions.md:185`: \"nenhuma implementação [...] a `D45-2-bis` cita [...] só como justificativa textual da emenda (`ADR-0045:32`)\". Confere. |"
+        },
+        {
+          "linha": 106,
+          "texto": "| R8-B05, \"abaixo\"→\"acima\" | **Corrigido** | `:194` diz \"(ver Reconciliação acima)\". Também conferi `:119` (\"ver 'Atualização' abaixo\"): a Atualização está em `:146`, abaixo. Correto. |"
+        },
+        {
+          "linha": 107,
+          "texto": "| R8-B06, legibilidade | **Corrigido** | Síntese em `:70-79`. Ver passo 4. |"
+        },
+        {
+          "linha": 109,
+          "texto": "## Passo 4: a síntese \"Estado vigente\" (`:70-79`)"
+        },
+        {
+          "linha": 125,
+          "texto": "## Achados"
+        },
+        {
+          "linha": 127,
+          "texto": "### ALTO"
+        },
+        {
+          "linha": 131,
+          "texto": "### MÉDIO"
+        },
+        {
+          "linha": 135,
+          "texto": "### BAIXO (não bloqueiam)"
+        },
+        {
+          "linha": 167,
+          "texto": "## Passo 8: achado novo introduzido por esta correção?"
+        },
+        {
+          "linha": 173,
+          "texto": "## Passo 9: um leitor sem histórico entende o estado atual?"
+        },
+        {
+          "linha": 185,
+          "texto": "## Alerta de rodadas (`homologacao-limite-de-rodadas.md`)"
+        },
+        {
+          "linha": 193,
+          "texto": "## Limites deste parecer"
+        }
+      ]
+    },
+    {
+      "path": "docs/despachos/VEREDITO-ADR-0001-2026-11-26-RODADA7.md",
+      "sha256": "3ffca4742b0e55705304318d5c36e4cfc41de2dcd8ee82a35a93cd65a6f90809",
+      "linhas": 172,
+      "classificacao": "evidencia_historica",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "justificativa": "Parecer/evidencia restrito ao candidato e recorte original; nao transferido ao checkout.",
+      "ancoras": [
+        {
+          "linha": 1,
+          "texto": "# Veredito de homologação independente, rodada 7: ADR-0001 do GenDecisions"
+        },
+        {
+          "linha": 8,
+          "texto": "## Veredito"
+        },
+        {
+          "linha": 20,
+          "texto": "## Ambiente e âncoras de instante"
+        },
+        {
+          "linha": 49,
+          "texto": "## Verificações mecânicas reproduzidas"
+        },
+        {
+          "linha": 61,
+          "texto": "### Os três regex, reproduzidos (não aceitei a alegação)"
+        },
+        {
+          "linha": 95,
+          "texto": "## Confirmação achado a achado da rodada 6"
+        },
+        {
+          "linha": 110,
+          "texto": "## Achados novos ou remanescentes"
+        },
+        {
+          "linha": 112,
+          "texto": "### ALTO"
+        },
+        {
+          "linha": 116,
+          "texto": "### MÉDIO"
+        },
+        {
+          "linha": 120,
+          "texto": "### BAIXO (não bloqueantes)"
+        },
+        {
+          "linha": 137,
+          "texto": "### Observação fora de achado (mérito, não julgo)"
+        },
+        {
+          "linha": 141,
+          "texto": "## Leitura de ponta a ponta da ADR-0001 (`:1-313`)"
+        },
+        {
+          "linha": 156,
+          "texto": "## Alerta de rodadas (`homologacao-limite-de-rodadas.md`)"
+        },
+        {
+          "linha": 165,
+          "texto": "## Limites deste parecer"
+        }
+      ]
+    },
+    {
+      "path": "docs/despachos/VEREDITO-ADR-0001-2026-11-26-RODADA6.md",
+      "sha256": "913874f6c318a967009510078fbdc5214b298dfc7510a1a851a02833285a36b6",
+      "linhas": 229,
+      "classificacao": "evidencia_historica",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "justificativa": "Parecer/evidencia restrito ao candidato e recorte original; nao transferido ao checkout.",
+      "ancoras": [
+        {
+          "linha": 1,
+          "texto": "# Veredito de homologação independente, rodada 6: ADR-0001 do GenDecisions"
+        },
+        {
+          "linha": 9,
+          "texto": "## Veredito"
+        },
+        {
+          "linha": 17,
+          "texto": "## Ambiente e âncoras de instante"
+        },
+        {
+          "linha": 48,
+          "texto": "## Verificações mecânicas reproduzidas"
+        },
+        {
+          "linha": 63,
+          "texto": "### Varredura de classe, reproduzida (não aceitei a alegação)"
+        },
+        {
+          "linha": 111,
+          "texto": "## Confirmação achado a achado da rodada 5"
+        },
+        {
+          "linha": 115,
+          "texto": "### R4-M01, os cinco pontos"
+        },
+        {
+          "linha": 127,
+          "texto": "### BAIXO da rodada 5"
+        },
+        {
+          "linha": 138,
+          "texto": "## Achados novos ou remanescentes"
+        },
+        {
+          "linha": 140,
+          "texto": "### ALTO"
+        },
+        {
+          "linha": 144,
+          "texto": "### MÉDIO"
+        },
+        {
+          "linha": 156,
+          "texto": "### BAIXO"
+        },
+        {
+          "linha": 164,
+          "texto": "### Afirmações novas conferidas e confirmadas (sem achado)"
+        },
+        {
+          "linha": 170,
+          "texto": "## Leitura de ponta a ponta da ADR-0001 (primeira nesta cadeia)"
+        },
+        {
+          "linha": 188,
+          "texto": "## O que precisaria mudar"
+        },
+        {
+          "linha": 200,
+          "texto": "## Alerta de rodadas e causa raiz (`homologacao-limite-de-rodadas.md`)"
+        },
+        {
+          "linha": 208,
+          "texto": "| R5-M01 | texto normativo da spec + registro na ADR | **já existia** (citado por linha na R5). Ficou por **erro de transcrição** do parecer (§11→§13) e por um regex com janela estreita | R3-M02 / R4-M01 |"
+        },
+        {
+          "linha": 209,
+          "texto": "| R5-B01 | citação | **veio da correção desta rodada** | citação de ADR errada |"
+        },
+        {
+          "linha": 210,
+          "texto": "| R5-B02 | estado desatualizado | já existia (citado na R5) | R4-B05 |"
+        },
+        {
+          "linha": 211,
+          "texto": "| R5-B03, R5-B04 | redação | já existiam | legibilidade |"
+        },
+        {
+          "linha": 222,
+          "texto": "## Limites deste parecer"
+        }
+      ]
+    },
+    {
+      "path": "docs/specs/gendecisions.md",
+      "sha256": "05c6815b1db56f6fd0a55375096d51b06bed70c255435d6c9190f58961ed94d7",
+      "linhas": 189,
+      "classificacao": "especificacao_ou_contexto",
+      "prds": [
+        "PRD-01-objeto-evidencia.md",
+        "PRD-02-alternativas-simulacao.md",
+        "PRD-03-memo.md",
+        "PRD-04-registro-aprendizado.md"
+      ],
+      "justificativa": "Destino revisto por conteudo dos requisitos; fonte conserva estado e limites, nao evidencia runtime.",
+      "ancoras": [
+        {
+          "linha": 1,
+          "texto": "# SpecDD — GenDecisions-P01 Núcleo do pipeline de decisão"
+        },
+        {
+          "linha": 11,
+          "texto": "## 1. Problema, contexto e objetivo"
+        },
+        {
+          "linha": 20,
+          "texto": "## 2. Escopo e não objetivos"
+        },
+        {
+          "linha": 29,
+          "texto": "## 3. Composição e dependências"
+        },
+        {
+          "linha": 63,
+          "texto": "## 4. Requisitos e aceite"
+        },
+        {
+          "linha": 67,
+          "texto": "| R01 | Ator usuário de negócio; precondição: pergunta de decisão enviada; entrada: pergunta + contexto; resultado: Objeto de Decisão validado pelo usuário (objetivo mensurável, restrições, alternativas iniciais, prazo, responsável, critério de sucesso) antes de qualquer cálculo; erro: objeto sem validação do usuário bloqueia o pipeline antes do Passo 2 | ausente, inválido, vazio | grep -n \"Passo 1\" docs/design.md | DP-001, ADR-0001 |"
+        },
+        {
+          "linha": 68,
+          "texto": "| R02 | Ator pipeline; precondição: Objeto de Decisão validado; entrada: subgrafo visível ao solicitante no GenAKLmm; resultado: evidência pontuada por corroboração/recência/autoridade/confiança de extração, contradições marcadas explicitamente; erro: evidência insuficiente é declarada como tal, nunca inflada (regra de ouro) | ausente, indisponível, negado | grep -n \"Passo 2\" docs/design.md | DP-001, ADR-0001 |"
+        },
+        {
+          "linha": 69,
+          "texto": "| R03 | Ator pipeline; precondição: evidência pontuada; entrada: grafo de decisões passadas e regras semânticas do GenAKLmm; resultado: alternativas viáveis (incluindo status quo, piloto, adiamento, cancelamento) após eliminar as que violam regra semântica; erro: nenhuma alternativa sobrevive à eliminação | vazio, zero | grep -n \"Passo 5\" docs/design.md | DP-001, ADR-0001 |"
+        },
+        {
+          "linha": 70,
+          "texto": "| R04 | Ator pipeline; precondição: alternativas geradas; entrada: modelos de previsão/simulação (docs/design.md); resultado: distribuição de resultado por alternativa (nunca só ponto), Valor Esperado/Utilidade Esperada ajustados por risco/reversibilidade/aderência estratégica, confiança calculada por cobertura/acordo/corroboração/frescor, com registro auditável de probabilidades/valores/fontes, prior/posterior, λ/μ e seed/N usados em cada modelo; erro: previsão sem intervalo é rejeitada (Anti-padrão 10), cálculo sem registro dos parâmetros usados é rejeitado | zero, desconhecido | grep -n \"Registro obrigatório\" docs/design.md | DP-001, ADR-0001 |"
+        },
+        {
+          "linha": 71,
+          "texto": "| R05 | Ator pipeline; precondição: valor esperado calculado; entrada: recomendação, alternativas, evidências, contradições; resultado: Decision Memo com as 11 seções obrigatórias do documento-fonte §29; erro: Memo sem citação clicável de evidência é rejeitado | inválido, vazio | grep -n \"Decision Memo\" docs/design.md | DP-001, ADR-0001 |"
+        },
+        {
+          "linha": 72,
+          "texto": "| R06 | Ator pipeline; precondição: Decision Memo produzido; entrada: decisão e resultado esperado; resultado: GenDecisions chama o Record API do GenAKLmm, que grava o Evento de Decisão e, dentro da própria transação dele, emite o fato ao GenEvent-Fabric pelo outbox dele (GenDecisions nunca emite nada ao Event Fabric diretamente — corrigido em 2026-11-21); quando resultado real chegar, nova chamada ao GenAKLmm atualiza o registro e a comparação previsto × real; erro: se a chamada ao Record API falhar, GenDecisions trata como estado `indisponível`, nunca presume que o registro ocorreu | desconhecido, indisponível | grep -n \"Passo 9\" docs/design.md | DP-001, ADR-0001 |"
+        },
+        {
+          "linha": 73,
+          "texto": "| R07 | Ator pipeline; precondição: qualquer chamada de modelo (síntese, extração, classificação) em qualquer passo; entrada: prompt/contexto governado; resultado: chamada sempre via GenLLMGwy, nunca direta a um modelo; erro: chamada fora do gateway é bloqueada | negado | grep -n \"GenEvent-Fabric\" docs/architecture.md | DP-001, ADR-0001 |"
+        },
+        {
+          "linha": 79,
+          "texto": "## 5. Estados e regras de falha"
+        },
+        {
+          "linha": 89,
+          "texto": "## 6. Cenários RED → GREEN"
+        },
+        {
+          "linha": 118,
+          "texto": "## 7. Decisões derivadas"
+        },
+        {
+          "linha": 128,
+          "texto": "## 8. Licenciamento, perfil e seat"
+        },
+        {
+          "linha": 135,
+          "texto": "## 9. Segurança, privacidade e tenancy"
+        },
+        {
+          "linha": 145,
+          "texto": "## 10. UI/UX (obrigatório se Tipo = UI)"
+        },
+        {
+          "linha": 150,
+          "texto": "## 11. Rastreabilidade e evidência"
+        },
+        {
+          "linha": 154,
+          "texto": "| R01 | provado; ref: docs/specs/gendecisions.md §4+§6 (C01, C02) | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — |"
+        },
+        {
+          "linha": 155,
+          "texto": "| R02 | provado; ref: docs/specs/gendecisions.md §4+§6 (C03, C04, C11) | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — |"
+        },
+        {
+          "linha": 156,
+          "texto": "| R03 | provado; ref: docs/specs/gendecisions.md §4+§6 (C05) | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — |"
+        },
+        {
+          "linha": 157,
+          "texto": "| R04 | provado; ref: docs/specs/gendecisions.md §4+§6 (C06, C07, C12, C13) | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — |"
+        },
+        {
+          "linha": 158,
+          "texto": "| R05 | provado; ref: docs/specs/gendecisions.md §4+§6 (C08) | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — |"
+        },
+        {
+          "linha": 159,
+          "texto": "| R06 | provado; ref: docs/specs/gendecisions.md §4+§6 (C09) | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — |"
+        },
+        {
+          "linha": 160,
+          "texto": "| R07 | provado; ref: docs/specs/gendecisions.md §4+§6 (C10) | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — |"
+        },
+        {
+          "linha": 169,
+          "texto": "## 12. Rollback e critério de saída"
+        },
+        {
+          "linha": 177,
+          "texto": "## 13. Decisões abertas"
+        }
+      ]
+    },
+    {
+      "path": "docs/product/PRD-CONSOLIDADO-2026-12-09.md",
+      "sha256": "2e38f0eefe11df0382dbe08adcda38645a9b0830388b7e4d4d92f915d969d9bd",
+      "linhas": 266,
+      "classificacao": "especificacao_ou_contexto",
+      "prds": [
+        "PRD-02-alternativas-simulacao.md"
+      ],
+      "justificativa": "Detalhamento/contrato/plano de origem, com status proprio preservado.",
+      "ancoras": [
+        {
+          "linha": 1,
+          "texto": "# PRD consolidado — GenDecisions — decisões baseadas em evidência governada"
+        },
+        {
+          "linha": 9,
+          "texto": "## 1. Problema e resultado esperado"
+        },
+        {
+          "linha": 17,
+          "texto": "## 2. Pessoas e contexto de uso"
+        },
+        {
+          "linha": 24,
+          "texto": "## 3. Escopo e limites"
+        },
+        {
+          "linha": 32,
+          "texto": "## 4. Jornadas e falhas"
+        },
+        {
+          "linha": 34,
+          "texto": "### J01 — Renovar um contrato"
+        },
+        {
+          "linha": 42,
+          "texto": "### J02 — Comparar lançamento e piloto"
+        },
+        {
+          "linha": 50,
+          "texto": "### J03 — Aprender com resultado"
+        },
+        {
+          "linha": 58,
+          "texto": "## 5. Requisitos de produto e rastreabilidade"
+        },
+        {
+          "linha": 62,
+          "texto": "### PRD-01 — Objeto validado (P0)"
+        },
+        {
+          "linha": 69,
+          "texto": "### PRD-02 — Evidência governada (P0)"
+        },
+        {
+          "linha": 76,
+          "texto": "### PRD-03 — Alternativas reais (P0)"
+        },
+        {
+          "linha": 83,
+          "texto": "### PRD-04 — Previsão auditável (P0)"
+        },
+        {
+          "linha": 90,
+          "texto": "### PRD-05 — Decision Memo (P0)"
+        },
+        {
+          "linha": 97,
+          "texto": "### PRD-06 — Registro e retorno (P0)"
+        },
+        {
+          "linha": 104,
+          "texto": "### PRD-07 — Gateway único (P0)"
+        },
+        {
+          "linha": 111,
+          "texto": "### PRD-08 — Validação científica (P0)"
+        },
+        {
+          "linha": 118,
+          "texto": "### PRD-09 — Limites de autoridade (P0)"
+        },
+        {
+          "linha": 125,
+          "texto": "### PRD-10 — Feedback sem duplicação (P1)"
+        },
+        {
+          "linha": 132,
+          "texto": "## 6. Entregue, parcial e faltante"
+        },
+        {
+          "linha": 145,
+          "texto": "## 7. Dependências e ownership"
+        },
+        {
+          "linha": 153,
+          "texto": "## 8. Experiência, acesso e internacionalização"
+        },
+        {
+          "linha": 168,
+          "texto": "## 9. Métricas propostas e validação de valor"
+        },
+        {
+          "linha": 181,
+          "texto": "## 10. Roadmap orientado a resultado"
+        },
+        {
+          "linha": 191,
+          "texto": "## 11. Pendências e conflitos registrados"
+        },
+        {
+          "linha": 200,
+          "texto": "## 12. Legado MCE: manter, adaptar e descartar"
+        },
+        {
+          "linha": 209,
+          "texto": "## 13. Fontes e âncoras"
+        },
+        {
+          "linha": 226,
+          "texto": "## 14. Critério de conclusão desta consolidação"
+        },
+        {
+          "linha": 233,
+          "texto": "## Conferência exaustiva do legado MCE — 09/12/2026"
+        },
+        {
+          "linha": 237,
+          "texto": "## UX/UI — operação e configuração por requisito (09/12/2026)"
+        },
+        {
+          "linha": 250,
+          "texto": "### Aceite de experiência deste recorte"
+        },
+        {
+          "linha": 258,
+          "texto": "### Trabalho documental e de implementação ainda aberto"
+        },
+        {
+          "linha": 262,
+          "texto": "## Adoção do modelo SGO-Argus — 09/12/2026"
+        }
+      ]
+    },
+    {
+      "path": "docs/product/PRD-CONSOLIDADO-2026-12-09-RASTREABILIDADE-LEGADO.md",
+      "sha256": "24168e0b648eeb9ee68b93b226de3dc1b2472e0c537ea662906f4121ba9ba4fa",
+      "linhas": 42,
+      "classificacao": "especificacao_ou_contexto",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "justificativa": "Detalhamento/contrato/plano de origem, com status proprio preservado.",
+      "ancoras": [
+        {
+          "linha": 1,
+          "texto": "# Rastreabilidade exaustiva do legado — GenDecisions / PRD-CONSOLIDADO-2026-12-09.md"
+        },
+        {
+          "linha": 14,
+          "texto": "## LACUNA — 0"
+        },
+        {
+          "linha": 18,
+          "texto": "## PARCIAL — 0"
+        },
+        {
+          "linha": 22,
+          "texto": "## CONFLITO — 0"
+        },
+        {
+          "linha": 26,
+          "texto": "## SUPERADO — 0"
+        },
+        {
+          "linha": 30,
+          "texto": "## COBERTO — 1"
+        },
+        {
+          "linha": 32,
+          "texto": "### MCE-194-U09 — Decisão neurossimbólica combina probabilismo/regras/evidência com controles determinísticos."
+        },
+        {
+          "linha": 40,
+          "texto": "## REFERENCIA — 0"
+        }
+      ]
+    },
+    {
+      "path": "docs/schemas/decision-memo.schema.json",
+      "sha256": "ae11ec33990410c36a007531cba8fc017b4468b22597325c8cad6d27196c5ae6",
+      "linhas": 171,
+      "classificacao": "especificacao_ou_contexto",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "justificativa": "Detalhamento/contrato/plano de origem, com status proprio preservado.",
+      "ancoras": []
+    },
+    {
+      "path": "docs/schemas/objeto-de-decisao.schema.json",
+      "sha256": "115e91ead636896c264fdc97a21bf0393ae6876c26d8dfaa24b0d8ada0698461",
+      "linhas": 80,
+      "classificacao": "especificacao_ou_contexto",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "justificativa": "Detalhamento/contrato/plano de origem, com status proprio preservado.",
+      "ancoras": []
+    },
+    {
+      "path": "docs/schemas/evento-de-decisao.schema.json",
+      "sha256": "aae2bc0815f0034de1b7f8ad71e11b5d07e50602f8a3861481ae66160aa2fdad",
+      "linhas": 67,
+      "classificacao": "especificacao_ou_contexto",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "justificativa": "Detalhamento/contrato/plano de origem, com status proprio preservado.",
+      "ancoras": []
+    },
+    {
+      "path": "docs/sources/documento-final-v3/trecho-parte-e-secoes-21-23.md",
+      "sha256": "b62dd9a93ea8f01dca0fc80ca7ca3b1252343533da1d617ea6781cf32da65114",
+      "linhas": 115,
+      "classificacao": "fonte_historica_preservada",
+      "prds": [
+        "PRD-02-alternativas-simulacao.md"
+      ],
+      "justificativa": "Origem documental; nao importa dependencia runtime nem promove regras antigas.",
+      "ancoras": [
+        {
+          "linha": 3,
+          "texto": "### Parte E - GenDecisions: Decisão Científica"
+        },
+        {
+          "linha": 5,
+          "texto": "### 21. GenDecisions: O QUE e COMO calcular decisões"
+        },
+        {
+          "linha": 31,
+          "texto": "### 22. Modelos de Data Science: COMO prever, classificar, clusterizar e simular"
+        },
+        {
+          "linha": 65,
+          "texto": "### 23. Cálculo da decisão: valor esperado, utilidade, risco, valor da informação, Monte Carlo"
+        }
+      ]
+    },
+    {
+      "path": "docs/sources/documento-final-v3/trecho-genllmgwy-secao-17.md",
+      "sha256": "18f9d10dd6e2e0cf91f830ceb26f9c69939076ac7744af66e9ed8b62a93fc4ae",
+      "linhas": 29,
+      "classificacao": "fonte_historica_preservada",
+      "prds": [
+        "PRD-02-alternativas-simulacao.md"
+      ],
+      "justificativa": "Origem documental; nao importa dependencia runtime nem promove regras antigas.",
+      "ancoras": [
+        {
+          "linha": 3,
+          "texto": "### 17. GenLLMGwy: COMO governar LLMs e MicroLLMs"
+        }
+      ]
+    },
+    {
+      "path": "docs/sources/documento-final-v3/trecho-secao-29-decision-memo.md",
+      "sha256": "3a318e6be794dc16d7cb513040ae7b25bf48c4e34379dd8ff509881c3614bb74",
+      "linhas": 33,
+      "classificacao": "fonte_historica_preservada",
+      "prds": [
+        "PRD-03-memo.md"
+      ],
+      "justificativa": "Origem documental; nao importa dependencia runtime nem promove regras antigas.",
+      "ancoras": [
+        {
+          "linha": 3,
+          "texto": "### 29. Experiência: Chat JIT e Decision Memo"
+        }
+      ]
+    },
+    {
+      "path": "docs/sources/documento-final-v3/trecho-secao-30-roadmap-anti-padroes-aceite.md",
+      "sha256": "4e89de8eba4b079d78b5ba157310762fc6305b8f783bdc6b3fe6aa395088320c",
+      "linhas": 65,
+      "classificacao": "fonte_historica_preservada",
+      "prds": [
+        "PRD-03-memo.md"
+      ],
+      "justificativa": "Origem documental; nao importa dependencia runtime nem promove regras antigas.",
+      "ancoras": [
+        {
+          "linha": 3,
+          "texto": "### 30. Roadmap, riscos, anti-padrões e critérios de aceite"
+        }
+      ]
+    },
+    {
+      "path": "docs/sources/documento-final-v3/trecho-definicao-3.4-gendecisions.md",
+      "sha256": "4b9f767c84c8777fa8efa3b43ea2c49779bf74df79d8ef5e4e788653ad88b30a",
+      "linhas": 11,
+      "classificacao": "fonte_historica_preservada",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "justificativa": "Origem documental; nao importa dependencia runtime nem promove regras antigas.",
+      "ancoras": [
+        {
+          "linha": 3,
+          "texto": "#### 3.4 GenDecisions"
+        },
+        {
+          "linha": 9,
+          "texto": "#### 3.5 MicroLLM Aluno"
+        }
+      ]
+    },
+    {
+      "path": "docs/sources/documento-final-v3/SOURCE-MANIFEST.md",
+      "sha256": "dc5105b567d038851fead7f63c8d42387cd9bff85a9488ba2eea7a814a73698e",
+      "linhas": 26,
+      "classificacao": "fonte_historica_preservada",
+      "prds": [
+        "PRD-03-memo.md"
+      ],
+      "justificativa": "Origem documental; nao importa dependencia runtime nem promove regras antigas.",
+      "ancoras": [
+        {
+          "linha": 1,
+          "texto": "# Manifesto de origem — Documento Final v3.0"
+        },
+        {
+          "linha": 11,
+          "texto": "## O que este repositório copia, e o que não copia"
+        },
+        {
+          "linha": 24,
+          "texto": "## Por que a extração não foi refeita aqui"
+        }
+      ]
+    },
+    {
+      "path": "docs/sources/documento-final-v3/trecho-anexos-d-e-e-secao-32.md",
+      "sha256": "965000713b7afe82ea8f983b3d8a9b0e869b8870f0ba5dca3d9b5dea19f4bdae",
+      "linhas": 60,
+      "classificacao": "fonte_historica_preservada",
+      "prds": [
+        "PRD-02-alternativas-simulacao.md"
+      ],
+      "justificativa": "Origem documental; nao importa dependencia runtime nem promove regras antigas.",
+      "ancoras": [
+        {
+          "linha": 3,
+          "texto": "#### Anexo D - Exemplo de cálculo de decisão com números"
+        },
+        {
+          "linha": 11,
+          "texto": "#### Anexo E - Checklist para o arquiteto"
+        },
+        {
+          "linha": 43,
+          "texto": "### 32. Referências e modelos para validação por agentes"
+        }
+      ]
+    },
+    {
+      "path": "docs/sources/documento-final-v4/trecho-parte-e-secoes-21-23.md",
+      "sha256": "a77d176885606bae2aeb4213ede23f3d56f435e56cdd1104f34183e676e71cac",
+      "linhas": 115,
+      "classificacao": "fonte_historica_preservada",
+      "prds": [
+        "PRD-02-alternativas-simulacao.md"
+      ],
+      "justificativa": "Origem documental; nao importa dependencia runtime nem promove regras antigas.",
+      "ancoras": [
+        {
+          "linha": 3,
+          "texto": "## Parte E - GenDecisions: Decisão Científica"
+        },
+        {
+          "linha": 5,
+          "texto": "### 21. GenDecisions: O QUE e COMO calcular decisões"
+        },
+        {
+          "linha": 31,
+          "texto": "### 22. Modelos de Data Science: COMO prever, classificar, clusterizar e simular"
+        },
+        {
+          "linha": 65,
+          "texto": "### 23. Cálculo da decisão: valor esperado, utilidade, risco, valor da informação, Monte Carlo"
+        }
+      ]
+    },
+    {
+      "path": "docs/sources/documento-final-v4/trecho-genllmgwy-secao-17.md",
+      "sha256": "a9076f1c25194408ee87cc4393dcd9bc75963e75540008951f6614a8b5b60f70",
+      "linhas": 31,
+      "classificacao": "fonte_historica_preservada",
+      "prds": [
+        "PRD-02-alternativas-simulacao.md"
+      ],
+      "justificativa": "Origem documental; nao importa dependencia runtime nem promove regras antigas.",
+      "ancoras": [
+        {
+          "linha": 3,
+          "texto": "### 17. GenLLMGwy: COMO governar LLMs e MicroLLMs"
+        }
+      ]
+    },
+    {
+      "path": "docs/sources/documento-final-v4/trecho-secao-29-decision-memo.md",
+      "sha256": "dfb5c529db33f724891846ef755fa00476a63beb951a8b94a4deab83d9cf894b",
+      "linhas": 23,
+      "classificacao": "fonte_historica_preservada",
+      "prds": [
+        "PRD-03-memo.md"
+      ],
+      "justificativa": "Origem documental; nao importa dependencia runtime nem promove regras antigas.",
+      "ancoras": [
+        {
+          "linha": 3,
+          "texto": "### 29. Experiência: Chat JIT e Decision Memo"
+        }
+      ]
+    },
+    {
+      "path": "docs/sources/documento-final-v4/trecho-secao-30-roadmap-anti-padroes-aceite.md",
+      "sha256": "d481726673ee742cf95333846aabab0b84b1c2581e35f905d2655aacc4df769a",
+      "linhas": 48,
+      "classificacao": "fonte_historica_preservada",
+      "prds": [
+        "PRD-03-memo.md"
+      ],
+      "justificativa": "Origem documental; nao importa dependencia runtime nem promove regras antigas.",
+      "ancoras": [
+        {
+          "linha": 3,
+          "texto": "### 30. Roadmap, riscos, anti-padrões e critérios de aceite"
+        }
+      ]
+    },
+    {
+      "path": "docs/sources/documento-final-v4/trecho-definicoes-3.1-3.4-3.5-3.6.md",
+      "sha256": "bf62448563099218048c15a612db80f3d5168bda8ca83a4711495be0c1e920d4",
+      "linhas": 19,
+      "classificacao": "fonte_historica_preservada",
+      "prds": [
+        "PRD-03-memo.md"
+      ],
+      "justificativa": "Origem documental; nao importa dependencia runtime nem promove regras antigas.",
+      "ancoras": [
+        {
+          "linha": 3,
+          "texto": "#### 3.1 MCE e Motor Neurosimbólico"
+        },
+        {
+          "linha": 7,
+          "texto": "#### 3.4 GenLLMGwy"
+        },
+        {
+          "linha": 11,
+          "texto": "#### 3.5 GenDecisions"
+        },
+        {
+          "linha": 17,
+          "texto": "#### 3.6 MicroLLM Aluno"
+        }
+      ]
+    },
+    {
+      "path": "docs/sources/documento-final-v4/trecho-parte-h-motor-neurosimbolico-secoes-31-35.md",
+      "sha256": "49dcf00deca15542658c65cf6a7486108671d34f0c0a2a1c14e155487b1f8f01",
+      "linhas": 235,
+      "classificacao": "fonte_historica_preservada",
+      "prds": [
+        "PRD-03-memo.md"
+      ],
+      "justificativa": "Origem documental; nao importa dependencia runtime nem promove regras antigas.",
+      "ancoras": [
+        {
+          "linha": 4,
+          "texto": "## Parte H - Motor Neurosimbólico do MCE: Kernel Central"
+        },
+        {
+          "linha": 6,
+          "texto": "### 31. O que é o motor neurosimbólico do MCE"
+        },
+        {
+          "linha": 36,
+          "texto": "### 32. Como o motor opera em conjunto com cada produto"
+        },
+        {
+          "linha": 38,
+          "texto": "#### 32.1 Com o GenAKLmm"
+        },
+        {
+          "linha": 46,
+          "texto": "#### 32.2 Com o GenCorpChat"
+        },
+        {
+          "linha": 60,
+          "texto": "#### 32.3 Com o GenLLMGwy"
+        },
+        {
+          "linha": 66,
+          "texto": "#### 32.4 Com o GenDecisions"
+        },
+        {
+          "linha": 80,
+          "texto": "#### 32.5 Com o MicroLLM Aluno"
+        },
+        {
+          "linha": 86,
+          "texto": "#### 32.6 Com Agent Crawlers e Integration APIs"
+        },
+        {
+          "linha": 90,
+          "texto": "### 33. Ambiente de segurança: sandbox, prova, determinismo e compliance"
+        },
+        {
+          "linha": 92,
+          "texto": "#### 33.1 Sandbox do MCE"
+        },
+        {
+          "linha": 108,
+          "texto": "#### 33.2 Prova: árvore de decisão simbólica"
+        },
+        {
+          "linha": 123,
+          "texto": "#### 33.3 Determinismo e compliance"
+        },
+        {
+          "linha": 141,
+          "texto": "#### 33.4 Arquitetura do Motor Neurosimbólico"
+        },
+        {
+          "linha": 157,
+          "texto": "### 34. Exemplos completos de operação neurosimbólica"
+        },
+        {
+          "linha": 159,
+          "texto": "#### Exemplo 1 - Salário médio"
+        },
+        {
+          "linha": 163,
+          "texto": "#### Exemplo 2 - Contratação com condição"
+        },
+        {
+          "linha": 167,
+          "texto": "#### Exemplo 3 - Ação bloqueada no Sandbox"
+        },
+        {
+          "linha": 171,
+          "texto": "#### Exemplo 4 - Aluno que alucina"
+        },
+        {
+          "linha": 175,
+          "texto": "#### Exemplo 5 - Decisão com alternativa eliminada por compliance"
+        },
+        {
+          "linha": 179,
+          "texto": "### 35. Anexos, checklist do arquiteto e referências"
+        },
+        {
+          "linha": 181,
+          "texto": "#### Anexo A - Exemplo de ciclo completo com Motor"
+        },
+        {
+          "linha": 185,
+          "texto": "#### Anexo B - Exemplo de cálculo de decisão com números"
+        },
+        {
+          "linha": 193,
+          "texto": "#### Anexo C - Exemplo de regra formal com prova"
+        },
+        {
+          "linha": 197,
+          "texto": "#### Anexo D - Checklist para o arquiteto v4"
+        },
+        {
+          "linha": 216,
+          "texto": "### Referências e modelos para validação por agentes"
+        }
+      ]
+    },
+    {
+      "path": "docs/sources/documento-final-v4/SOURCE-MANIFEST.md",
+      "sha256": "c80b6937cc453fea8da30265c7fc5e9790193cff63aac4eaa9eaf550d5a8442f",
+      "linhas": 36,
+      "classificacao": "fonte_historica_preservada",
+      "prds": [
+        "PRD-03-memo.md"
+      ],
+      "justificativa": "Origem documental; nao importa dependencia runtime nem promove regras antigas.",
+      "ancoras": [
+        {
+          "linha": 1,
+          "texto": "# Manifesto de origem — Documento Final v4.0"
+        },
+        {
+          "linha": 10,
+          "texto": "## O que mudou da V3 para a V4 (relevante ao GenDecisions)"
+        },
+        {
+          "linha": 21,
+          "texto": "## O que este diretório copia, e o que não copia"
+        },
+        {
+          "linha": 34,
+          "texto": "## Pendência explícita desta recaptura"
+        }
+      ]
+    },
+    {
+      "path": "docs/adrs/ADR-PRD-UX-0001-operacao-configuracao-por-requisito.md",
+      "sha256": "5c3cd440a5ab0f4ed043e7528aefba58e4f4b6af3ac9c96f57e7122eb25882ee",
+      "linhas": 13,
+      "classificacao": "decisao",
+      "prds": [
+        "PRD-02-alternativas-simulacao.md"
+      ],
+      "justificativa": "Conservar status e supersessoes na fonte; proposta nao e regra aceita.",
+      "ancoras": [
+        {
+          "linha": 1,
+          "texto": "# ADR-PRD-UX-0001 — UX de operação/configuração rastreada ao PRD"
+        },
+        {
+          "linha": 5,
+          "texto": "## Decisão"
+        },
+        {
+          "linha": 8,
+          "texto": "## Limites"
+        },
+        {
+          "linha": 11,
+          "texto": "## Emenda — modelo SGO-Argus (09/12/2026)"
+        }
+      ]
+    }
+  ],
+  "requisitos_consolidado": [
+    {
+      "id_original": "PRD-01",
+      "prd": "PRD-01-objeto-evidencia.md"
+    },
+    {
+      "id_original": "PRD-02",
+      "prd": "PRD-01-objeto-evidencia.md"
+    },
+    {
+      "id_original": "PRD-09",
+      "prd": "PRD-01-objeto-evidencia.md"
+    },
+    {
+      "id_original": "PRD-03",
+      "prd": "PRD-02-alternativas-simulacao.md"
+    },
+    {
+      "id_original": "PRD-04",
+      "prd": "PRD-02-alternativas-simulacao.md"
+    },
+    {
+      "id_original": "PRD-08",
+      "prd": "PRD-02-alternativas-simulacao.md"
+    },
+    {
+      "id_original": "PRD-05",
+      "prd": "PRD-03-memo.md"
+    },
+    {
+      "id_original": "PRD-07",
+      "prd": "PRD-03-memo.md"
+    },
+    {
+      "id_original": "PRD-06",
+      "prd": "PRD-04-registro-aprendizado.md"
+    },
+    {
+      "id_original": "PRD-10",
+      "prd": "PRD-04-registro-aprendizado.md"
+    }
+  ],
+  "requisitos_fontes": [
+    {
+      "fonte": "docs/specs/gendecisions.md",
+      "linha": 67,
+      "requisito_original": "| R01 | Ator usuário de negócio; precondição: pergunta de decisão enviada; entrada: pergunta + contexto; resultado: Objeto de Decisão validado pelo usuário (objetivo mensurável, restrições, alternativas iniciais, prazo, responsável, critério de sucesso) antes de qualquer cálculo; erro: objeto sem validação do usuário bloqueia o pipeline antes do Passo 2 | ausente, inválido, vazio | grep -n \"Passo 1\" docs/design.md | DP-001, ADR-0001 |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/specs/gendecisions.md",
+      "linha": 68,
+      "requisito_original": "| R02 | Ator pipeline; precondição: Objeto de Decisão validado; entrada: subgrafo visível ao solicitante no GenAKLmm; resultado: evidência pontuada por corroboração/recência/autoridade/confiança de extração, contradições marcadas explicitamente; erro: evidência insuficiente é declarada como tal, nunca inflada (regra de ouro) | ausente, indisponível, negado | grep -n \"Passo 2\" docs/design.md | DP-001, ADR-0001 |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/specs/gendecisions.md",
+      "linha": 69,
+      "requisito_original": "| R03 | Ator pipeline; precondição: evidência pontuada; entrada: grafo de decisões passadas e regras semânticas do GenAKLmm; resultado: alternativas viáveis (incluindo status quo, piloto, adiamento, cancelamento) após eliminar as que violam regra semântica; erro: nenhuma alternativa sobrevive à eliminação | vazio, zero | grep -n \"Passo 5\" docs/design.md | DP-001, ADR-0001 |",
+      "prds": [
+        "PRD-02-alternativas-simulacao.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/specs/gendecisions.md",
+      "linha": 70,
+      "requisito_original": "| R04 | Ator pipeline; precondição: alternativas geradas; entrada: modelos de previsão/simulação (docs/design.md); resultado: distribuição de resultado por alternativa (nunca só ponto), Valor Esperado/Utilidade Esperada ajustados por risco/reversibilidade/aderência estratégica, confiança calculada por cobertura/acordo/corroboração/frescor, com registro auditável de probabilidades/valores/fontes, prior/posterior, λ/μ e seed/N usados em cada modelo; erro: previsão sem intervalo é rejeitada (Anti-padrão 10), cálculo sem registro dos parâmetros usados é rejeitado | zero, desconhecido | grep -n \"Registro obrigatório\" docs/design.md | DP-001, ADR-0001 |",
+      "prds": [
+        "PRD-02-alternativas-simulacao.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/specs/gendecisions.md",
+      "linha": 71,
+      "requisito_original": "| R05 | Ator pipeline; precondição: valor esperado calculado; entrada: recomendação, alternativas, evidências, contradições; resultado: Decision Memo com as 11 seções obrigatórias do documento-fonte §29; erro: Memo sem citação clicável de evidência é rejeitado | inválido, vazio | grep -n \"Decision Memo\" docs/design.md | DP-001, ADR-0001 |",
+      "prds": [
+        "PRD-03-memo.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/specs/gendecisions.md",
+      "linha": 72,
+      "requisito_original": "| R06 | Ator pipeline; precondição: Decision Memo produzido; entrada: decisão e resultado esperado; resultado: GenDecisions chama o Record API do GenAKLmm, que grava o Evento de Decisão e, dentro da própria transação dele, emite o fato ao GenEvent-Fabric pelo outbox dele (GenDecisions nunca emite nada ao Event Fabric diretamente — corrigido em 2026-11-21); quando resultado real chegar, nova chamada ao GenAKLmm atualiza o registro e a comparação previsto × real; erro: se a chamada ao Record API falhar, GenDecisions trata como estado `indisponível`, nunca presume que o registro ocorreu | desconhecido, indisponível | grep -n \"Passo 9\" docs/design.md | DP-001, ADR-0001 |",
+      "prds": [
+        "PRD-04-registro-aprendizado.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/specs/gendecisions.md",
+      "linha": 73,
+      "requisito_original": "| R07 | Ator pipeline; precondição: qualquer chamada de modelo (síntese, extração, classificação) em qualquer passo; entrada: prompt/contexto governado; resultado: chamada sempre via GenLLMGwy, nunca direta a um modelo; erro: chamada fora do gateway é bloqueada | negado | grep -n \"GenEvent-Fabric\" docs/architecture.md | DP-001, ADR-0001 |",
+      "prds": [
+        "PRD-03-memo.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    }
+  ],
+  "unidades_legado": [
+    {
+      "id": "MCE-194-U09",
+      "titulo": "Decisão neurossimbólica combina probabilismo/regras/evidência com controles determinísticos.",
+      "classificacao_original": "COBERTO",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "justificativa": "Fonte: [docs/mind-cortex/mce-product-definition-commercial.md](<../../../GenMCE/docs/product/auditoria-legado-2026-12-09/fontes-legado/docs/mind-cortex/mce-product-definition-commercial.md>), linhas 92-96. SHA-256: `c913ca626a31d73286e420015b5cc6a607fbfe8b07b9089fb99b6d9ac18be230`.\n\nDestino no PRD: ### PRD-09 — Limites de autoridade (P0).\n\n**Avaliação:** PRD separa validade analítica e autoridade, além de calibração R08.",
+      "normativo": "herda estado da fonte; complemento nao e aprovacao"
+    }
+  ],
+  "exclusoes": [
+    {
+      "path": ".gitignore",
+      "motivo": "artefato binario, lock, dado operacional ou configuracao local; nao requisito de produto"
+    }
+  ],
+  "limites": [
+    "Nenhum teste/runtime executado",
+    "Hash do checkout pode incluir dirty preexistente",
+    "Conflitos/superados nao promovidos a requisito",
+    "ID sem correspondencia semantica especifica conserva destino transversal PRD-00 para revisao"
+  ],
+  "snapshot": {
+    "head": null,
+    "estado": "checkout inclui dirty preexistente; sem commit/teste/runtime nesta tarefa"
+  },
+  "requisitos_fontes_nao_transpostos_em_rf_prd": [
+    {
+      "fonte": "docs/specs/gendecisions.md",
+      "linha": 67,
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "motivo": "obrigacao preservada no documento par e apendice da capacidade; estado normativo conservado"
+    },
+    {
+      "fonte": "docs/specs/gendecisions.md",
+      "linha": 68,
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "motivo": "obrigacao preservada no documento par e apendice da capacidade; estado normativo conservado"
+    },
+    {
+      "fonte": "docs/specs/gendecisions.md",
+      "linha": 69,
+      "prds": [
+        "PRD-02-alternativas-simulacao.md"
+      ],
+      "motivo": "obrigacao preservada no documento par e apendice da capacidade; estado normativo conservado"
+    },
+    {
+      "fonte": "docs/specs/gendecisions.md",
+      "linha": 70,
+      "prds": [
+        "PRD-02-alternativas-simulacao.md"
+      ],
+      "motivo": "obrigacao preservada no documento par e apendice da capacidade; estado normativo conservado"
+    },
+    {
+      "fonte": "docs/specs/gendecisions.md",
+      "linha": 71,
+      "prds": [
+        "PRD-03-memo.md"
+      ],
+      "motivo": "obrigacao preservada no documento par e apendice da capacidade; estado normativo conservado"
+    },
+    {
+      "fonte": "docs/specs/gendecisions.md",
+      "linha": 72,
+      "prds": [
+        "PRD-04-registro-aprendizado.md"
+      ],
+      "motivo": "obrigacao preservada no documento par e apendice da capacidade; estado normativo conservado"
+    },
+    {
+      "fonte": "docs/specs/gendecisions.md",
+      "linha": 73,
+      "prds": [
+        "PRD-03-memo.md"
+      ],
+      "motivo": "obrigacao preservada no documento par e apendice da capacidade; estado normativo conservado"
+    }
+  ],
+  "lacunas_reais": [
+    "Inventario completo de campos/defaults/permissoes por tela ainda depende de contrato onde a SDD nao os decide; nao inventar valores.",
+    "Aceites graficos e integracao bilateral nao foram executados.",
+    "Indexacao de todos modulos nao prova revisao semantica de toda implementacao; sinais de capacidade divergente exigem revisao do dono."
+  ],
+  "evidencias_historicas_indexadas": [
+    {
+      "fonte": "docs/despachos/VEREDITO-ADR-0001-2026-11-28-RODADA9.md",
+      "linha": 95,
+      "requisito_original": "| R7-B01, citação entre aspas | Corrigido | `adr/0001:120` e `gendecisions.md:187` marcam \"paráfrase, não citação literal\". |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/despachos/VEREDITO-ADR-0001-2026-11-28-RODADA9.md",
+      "linha": 96,
+      "requisito_original": "| R7-B02, nota de Reabertura | Corrigido | `:374-377` sem o gatilho removido e sem hash. O hash vigente fica só em `:398`, e confere. |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/despachos/VEREDITO-ADR-0001-2026-11-28-RODADA9.md",
+      "linha": 97,
+      "requisito_original": "| R7-B03, \"que\" faltando | Corrigido | `:118-119`, \"o GenCore0 confirmou que isso é o mecanismo certo\". |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/despachos/VEREDITO-ADR-0001-2026-11-28-RODADA9.md",
+      "linha": 98,
+      "requisito_original": "| R7-B04, data futura na spec | Corrigido na spec | Não há `2026-11-28` na spec. A mesma classe reaparece na ADR: ver R8-B02. |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/despachos/VEREDITO-ADR-0001-2026-11-28-RODADA9.md",
+      "linha": 99,
+      "requisito_original": "| R7-B05, gatilho original não marcado | Corrigido | `:107-108`: \"Gatilho de revisão original (já disparado em 2026-11-27 — ver 'Atualização' abaixo, substituído por um gatilho novo lá)\". |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/despachos/VEREDITO-ADR-0001-2026-11-26-RODADA5.md",
+      "linha": 107,
+      "requisito_original": "| R3-B01: referência a gatilho removido; sem gatilho novo | **PARCIAL** | Gatilho novo explícito em `adr/0001:106-109`, com dois disparadores (a)/(b): **corrigido**. Mas `:94-95` agora diz que o gatilho antigo está \"acima, no parágrafo anterior: 'quando o GenCore0 taggear uma release de `DecisaoAssinadaDoPdp`'\", e esse texto **não existe** no parágrafo anterior (`:83-91`) nem em nenhum lugar do arquivo. `grep -n taggear` só encontra a própria `:95`. Ver R4-B01. |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/despachos/VEREDITO-ADR-0001-2026-11-26-RODADA5.md",
+      "linha": 108,
+      "requisito_original": "| R3-B02: `design.md:36` | **CORRIGIDO** | `design.md:35-40` traz `v0.2.0`, a audience fechada e os dois caminhos (emenda da ADR-0045 ou camada §2.11), \"nenhum dos dois está decidido\". Confere. |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/despachos/VEREDITO-ADR-0001-2026-11-26-RODADA5.md",
+      "linha": 109,
+      "requisito_original": "| R3-B03: `PRODUCT.md` com contagem errada e \"veredito não recebido\" | **PARCIAL** | `:153` \"13 cenários RED\": confere (C01-C13 em `spec:93-107`). O \"veredito ainda não recebido\" saiu. **Mas** `:157-158` diz \"4 rodadas de homologação independente já recebidas e **registradas em `docs/despachos/`**\", e há 3 pareceres em `docs/despachos/` (24/11, RODADA2, RODADA4). O parecer da rodada 1 (21/11) não está lá nem em outro lugar do repositório (`find -iname '*veredito*'`). Ver R4-B02. |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/despachos/VEREDITO-ADR-0001-2026-11-26-RODADA5.md",
+      "linha": 110,
+      "requisito_original": "| R3-B04: \"pronta para RED\" × \"ainda não começou\"; `:8` sem ADR-0002 | **CORRIGIDO** | `spec:8` \"Origem: DP-001, ADR-0001, ADR-0002\". `spec:111-116` explica que o estado do cabeçalho descreve só a lane \"Spec\" da matriz §11 e que a lane RED ainda não começou. A contradição virou uma distinção explícita, o que é aceitável. |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/despachos/VEREDITO-ADR-0001-2026-11-26-RODADA5.md",
+      "linha": 111,
+      "requisito_original": "| R3-B05: `spec:109-110` \"contratos reais não existem\" | **CORRIGIDO** | `spec:113-115` agora diz \"nenhum dos dois publicou contrato no formato que o GenDecisions consome\". Resíduo informativo: para o GenCore0, \"o formato que o GenDecisions consome\" ainda não está decidido (embarcar a biblioteca dispensaria o mock). Não reabro como achado. |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/despachos/VEREDITO-ADR-0001-2026-11-26-RODADA5.md",
+      "linha": 112,
+      "requisito_original": "| R3-B06: placeholder `<referência real>` | **NÃO CORRIGIDO** (BAIXO, persistente) | Agora em `spec:116`. Pela letra de `quality.md:16-20` (\"fora de blocos de código\"), continua sendo violação; é inline code, não bloco. |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/despachos/VEREDITO-ADR-0001-2026-11-26-RODADA5.md",
+      "linha": 175,
+      "requisito_original": "| R4-M01 (5 pontos) | texto normativo | **já existia**: `PRODUCT.md:94-97`, `spec:126`, `spec:162-165` e `adr:134-137` são anteriores à rodada 4, e `design:214` foi aceita isolada na R4 | R3-M02 |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/despachos/VEREDITO-ADR-0001-2026-11-26-RODADA5.md",
+      "linha": 176,
+      "requisito_original": "| R4-B01 | narrativa de correção | **veio da correção desta rodada** | ponteiro para texto removido (mesma classe do R3-B01) |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/despachos/VEREDITO-ADR-0001-2026-11-26-RODADA5.md",
+      "linha": 177,
+      "requisito_original": "| R4-B02 | estado do processo | parcialmente da correção (a frase nova é imprecisa) | R3-B03 |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/despachos/VEREDITO-ADR-0001-2026-11-26-RODADA5.md",
+      "linha": 178,
+      "requisito_original": "| R4-B03 | evidência de verificação | **veio da correção desta rodada** | alegação de verificação mais forte que a saída real (parente do R3-A01 \"corrigido sem verificar\") |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/despachos/VEREDITO-ADR-0001-2026-11-26-RODADA5.md",
+      "linha": 179,
+      "requisito_original": "| R4-B04, R4-B05 | estado desatualizado | já existia | alvo em movimento / desatualização |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/despachos/VEREDITO-ADR-0001-2026-11-26-RODADA4.md",
+      "linha": 65,
+      "requisito_original": "| R2-B02 (BAIXO): caminho errado da ADR-0026 | **CORRIGIDO** | `adr/0001:86` e `:192` usam `docs/adrs/ADR-0026-pdp-em-camadas.md`. Uma busca por `adr/0026` em todo o repositório (sem `despachos/` e `sources/`) dá 0 ocorrências. A citação \"§2.5, deny-overrides\" (`:86-87`) continua igual à de `INTEGRACAO.md:880`, que a rodada 3 aceitou. |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/despachos/VEREDITO-ADR-0001-2026-11-26-RODADA4.md",
+      "linha": 66,
+      "requisito_original": "| R2-B06 (BAIXO): \"pronta para RED\" × \"draft\" | **NÃO CORRIGIDO** | A palavra \"draft\" saiu, mas a contradição continua. `gendecisions.md:4` diz \"**Versão/estado:** pronta para RED\", e `gendecisions.md:111-114` diz \"a transição para 'pronta para RED' exige rodar cada um contra uma implementação real\", ou seja, que a spec ainda não está nesse estado. O cabeçalho `:8` (\"Origem: DP-001, ADR-0001\") também continua sem a ADR-0002. Não é inconsistência nova, mas a correção pedida não aconteceu. A ADR não alega ter corrigido este item (`:236` só cita a ADR-0026), mas o pedido desta rodada o tratava como resolvido. |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/despachos/VEREDITO-ADR-0001-2026-11-26-RODADA4.md",
+      "linha": 67,
+      "requisito_original": "| R2-B07 (BAIXO): critério do grep impossível de atingir | **CORRIGIDO** | `quality.md:16-20` agora exclui `docs/despachos/` e justifica a exclusão. |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/despachos/VEREDITO-ADR-0001-2026-11-26-RODADA4.md",
+      "linha": 68,
+      "requisito_original": "| R2-M01 (MÉDIO): derivados com a premissa falsa | **CORRIGIDO no fato principal, com resíduos** | `gendecisions.md:48-49`, `design.md:120-124`, `quality.md:38-44`, `README.md:11-15`, `PRODUCT.md:164-167` agora distinguem \"PDP como biblioteca / serviço web+MCP existe\" de \"contrato HTTP/OpenAPI nomeado não existe\", e isso confere com o que encontrei. Resíduos: `design.md:36` (R3-B02) e a moldura \"HTTP\" (R3-M02, achado novo introduzido pela propagação). |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/despachos/VEREDITO-ADR-0001-2026-11-26-RODADA4.md",
+      "linha": 69,
+      "requisito_original": "| R2-M02 (MÉDIO, processo): sem varredura da classe | **NÃO CUMPRIDO** | Um `grep -n \"único contrato\"` teria encontrado `adr/0001:189`, e um `grep -n \"DecisaoAssinadaDoPdp\"` teria encontrado `gendecisions.md:179`. A rodada 3 citou as duas linhas. Pela terceira vez, o mesmo padrão: a instância é corrigida e a classe fica. |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/despachos/VEREDITO-ADR-0001-2026-11-28-RODADA10.md",
+      "linha": 102,
+      "requisito_original": "| R8-B01, `PRODUCT.md:166-173` \"7 rodadas [...] homologadas no conteúdo\" | **NÃO corrigido** | O texto não mudou e não consta da lista de BAIXO que a Homologação rasa dá como corrigidos (`:418-421`), então o registro não alega a correção. Continua BAIXO: ver R9-B03. |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/despachos/VEREDITO-ADR-0001-2026-11-28-RODADA10.md",
+      "linha": 103,
+      "requisito_original": "| R8-B02, \"Oitava rodada, 2026-11-28\" | **Corrigido** | `:391` diz \"Oitava rodada, 2026-11-27\". A mesma classe reaparece em `:70` e `:412` (R9-B01). |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/despachos/VEREDITO-ADR-0001-2026-11-28-RODADA10.md",
+      "linha": 104,
+      "requisito_original": "| R8-B03, `VerificadorDeDecisao` | **Corrigido** | `:154-155`: `AssinadorDeDecisao` \"para compor e assinar\". Confere com `decisao_assinada.py:224` e com `ADR-0045:36`. |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/despachos/VEREDITO-ADR-0001-2026-11-28-RODADA10.md",
+      "linha": 105,
+      "requisito_original": "| R8-B04, \"nenhuma ocorrência\" de neurosimbólico | **Corrigido** | `gendecisions.md:185`: \"nenhuma implementação [...] a `D45-2-bis` cita [...] só como justificativa textual da emenda (`ADR-0045:32`)\". Confere. |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/despachos/VEREDITO-ADR-0001-2026-11-28-RODADA10.md",
+      "linha": 106,
+      "requisito_original": "| R8-B05, \"abaixo\"→\"acima\" | **Corrigido** | `:194` diz \"(ver Reconciliação acima)\". Também conferi `:119` (\"ver 'Atualização' abaixo\"): a Atualização está em `:146`, abaixo. Correto. |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/despachos/VEREDITO-ADR-0001-2026-11-28-RODADA10.md",
+      "linha": 107,
+      "requisito_original": "| R8-B06, legibilidade | **Corrigido** | Síntese em `:70-79`. Ver passo 4. |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/despachos/VEREDITO-ADR-0001-2026-11-26-RODADA6.md",
+      "linha": 208,
+      "requisito_original": "| R5-M01 | texto normativo da spec + registro na ADR | **já existia** (citado por linha na R5). Ficou por **erro de transcrição** do parecer (§11→§13) e por um regex com janela estreita | R3-M02 / R4-M01 |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/despachos/VEREDITO-ADR-0001-2026-11-26-RODADA6.md",
+      "linha": 209,
+      "requisito_original": "| R5-B01 | citação | **veio da correção desta rodada** | citação de ADR errada |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/despachos/VEREDITO-ADR-0001-2026-11-26-RODADA6.md",
+      "linha": 210,
+      "requisito_original": "| R5-B02 | estado desatualizado | já existia (citado na R5) | R4-B05 |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/despachos/VEREDITO-ADR-0001-2026-11-26-RODADA6.md",
+      "linha": 211,
+      "requisito_original": "| R5-B03, R5-B04 | redação | já existiam | legibilidade |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/specs/gendecisions.md",
+      "linha": 154,
+      "requisito_original": "| R01 | provado; ref: docs/specs/gendecisions.md §4+§6 (C01, C02) | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/specs/gendecisions.md",
+      "linha": 155,
+      "requisito_original": "| R02 | provado; ref: docs/specs/gendecisions.md §4+§6 (C03, C04, C11) | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/specs/gendecisions.md",
+      "linha": 156,
+      "requisito_original": "| R03 | provado; ref: docs/specs/gendecisions.md §4+§6 (C05) | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/specs/gendecisions.md",
+      "linha": 157,
+      "requisito_original": "| R04 | provado; ref: docs/specs/gendecisions.md §4+§6 (C06, C07, C12, C13) | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/specs/gendecisions.md",
+      "linha": 158,
+      "requisito_original": "| R05 | provado; ref: docs/specs/gendecisions.md §4+§6 (C08) | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/specs/gendecisions.md",
+      "linha": 159,
+      "requisito_original": "| R06 | provado; ref: docs/specs/gendecisions.md §4+§6 (C09) | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    },
+    {
+      "fonte": "docs/specs/gendecisions.md",
+      "linha": 160,
+      "requisito_original": "| R07 | provado; ref: docs/specs/gendecisions.md §4+§6 (C10) | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — | não iniciado; referência: — |",
+      "prds": [
+        "PRD-01-objeto-evidencia.md"
+      ],
+      "transposicao": "preservado como requisito da SDD e destino de capacidade; nao renumerado como RF do PRD"
+    }
+  ],
+  "revisao_semantica_2026_12_09": {
+    "escopo": "correcao dirigida de distribuicao e classificacao; nao revisao integral de todas fontes",
+    "lacuna": "inventario completo de controles e vinculo individual RF-CA permanece pendente onde nao detalhado"
+  }
+}

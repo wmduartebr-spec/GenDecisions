@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gen.mind/gendecisions/decision-memo.schema.json",
+  "title": "Decision Memo",
+  "description": "Estrutura obrigatória de 11 campos do documento-fonte §29, produzida no Passo 8 (documento-fonte §21). HIPÓTESE INICIAL DE ESTRUTURA — ainda não implementado nem revisado por código real; schema proposto por este repositório.",
+  "type": "object",
+  "required": [
+    "objeto_de_decisao_id",
+    "recomendacao",
+    "confianca",
+    "valor_esperado",
+    "alternativas",
+    "evidencias",
+    "contradicoes",
+    "dados_bloqueados",
+    "incertezas",
+    "cenarios",
+    "proximos_passos",
+    "o_que_mudaria_a_recomendacao",
+    "trilha_de_auditoria"
+  ],
+  "properties": {
+    "objeto_de_decisao_id": {
+      "type": "string",
+      "description": "Campo 1 (Pergunta e Objeto de Decisão): referência ao Objeto de Decisão (objeto-de-decisao.schema.json) que originou este Memo."
+    },
+    "recomendacao": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Campo 2: recomendação em uma frase."
+    },
+    "confianca": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Campo 2: confiança da decisão (Modelo 6, docs/design.md). Zero é um valor válido e deve ser mostrado explicitamente, nunca omitido."
+    },
+    "valor_esperado": {
+      "type": "number",
+      "description": "Campo 2: EV(d) da alternativa recomendada."
+    },
+    "alternativas": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Campo 3: alternativas em tabela.",
+      "items": {
+        "type": "object",
+        "required": ["nome", "valor_esperado", "custo", "risco", "reversibilidade", "aderencia_regras"],
+        "properties": {
+          "nome": { "type": "string" },
+          "valor_esperado": { "type": "number" },
+          "custo": { "type": "number" },
+          "risco": { "type": "number" },
+          "reversibilidade": { "type": "number" },
+          "aderencia_regras": {
+            "type": "string",
+            "enum": ["aprovada", "reprovada"],
+            "description": "Se a alternativa violou regra semântica do motor de regras (Passo 5), ela não deveria estar nesta lista — campo existe para trilha de auditoria."
+          }
+        }
+      }
+    },
+    "evidencias": {
+      "type": "array",
+      "description": "Campo 4: evidências com citações clicáveis.",
+      "items": {
+        "type": "object",
+        "required": ["chunk_id", "citacao"],
+        "properties": {
+          "chunk_id": { "type": "string" },
+          "citacao": { "type": "string" }
+        }
+      }
+    },
+    "contradicoes": {
+      "type": "array",
+      "description": "Campo 5: contradições e como foram tratadas. Array vazio é válido (sem contradição encontrada); omitir o campo não é.",
+      "items": {
+        "type": "object",
+        "required": ["descricao", "tratamento"],
+        "properties": {
+          "descricao": { "type": "string" },
+          "tratamento": { "type": "string" }
+        }
+      }
+    },
+    "dados_bloqueados": {
+      "type": "array",
+      "description": "Campo 6: dados bloqueados por confidencialidade e por quê. Nunca revela o conteúdo do chunk bloqueado, só o motivo.",
+      "items": {
+        "type": "object",
+        "required": ["motivo"],
+        "properties": {
+          "motivo": { "type": "string" }
+        }
+      }
+    },
+    "incertezas": {
+      "type": "array",
+      "description": "Campo 7: incertezas e o que falta (regra de ouro — nunca inflar confiança).",
+      "items": { "type": "string" }
+    },
+    "cenarios": {
+      "type": "object",
+      "description": "Campo 8: cenários base, otimista, pessimista, com sensibilidade.",
+      "required": ["base", "otimista", "pessimista", "sensibilidade"],
+      "properties": {
+        "base": { "type": "number" },
+        "otimista": { "type": "number" },
+        "pessimista": { "type": "number" },
+        "sensibilidade": {
+          "type": "array",
+          "description": "Análise de sensibilidade das 3 variáveis mais importantes (Modelo 5, docs/design.md).",
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["variavel", "impacto_em_ev"],
+            "properties": {
+              "variavel": { "type": "string" },
+              "impacto_em_ev": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "proximos_passos": {
+      "type": "array",
+      "description": "Campo 9: próximos passos e responsável.",
+      "items": {
+        "type": "object",
+        "required": ["passo", "responsavel"],
+        "properties": {
+          "passo": { "type": "string" },
+          "responsavel": { "type": "string" }
+        }
+      }
+    },
+    "o_que_mudaria_a_recomendacao": {
+      "type": "string",
+      "description": "Campo 10: o que mudaria a recomendação (análise de valor da informação, VPI/EVSI)."
+    },
+    "trilha_de_auditoria": {
+      "type": "object",
+      "description": "Campo 11: trilha de auditoria. Reúne o 'registro obrigatório' de cada modelo usado (docs/design.md).",
+      "properties": {
+        "probabilidades_valores_fontes": { "type": "array", "items": { "type": "object" } },
+        "prior_likelihood_posterior": { "type": "array", "items": { "type": "object" } },
+        "lambda_mu_usados": {
+          "type": "object",
+          "properties": {
+            "lambda": { "type": "number" },
+            "mu": { "type": "number" }
+          }
+        },
+        "monte_carlo": {
+          "type": "object",
+          "properties": {
+            "seed": { "type": "integer" },
+            "n": { "type": "integer", "minimum": 1000 }
+          }
+        },
+        "regras_e_versao_de_modelo": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Identidades versionadas de regras e modelos usados, para que a decisão possa ser refeita a partir do log (critério de aceite do documento-fonte §30)."
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

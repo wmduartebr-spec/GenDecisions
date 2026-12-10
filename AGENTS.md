@@ -1,0 +1,122 @@
+<!-- GEN-WORKFLOW-PRD-V2 BEGIN -->
+## Processo vigente Gen* — PRD/SDD (09/12/2026)
+
+Antes de código, ler [../GenMCE/docs/WORKFLOW-EXECUCAO-PROJETOS.md](<../GenMCE/docs/WORKFLOW-EXECUCAO-PROJETOS.md>) e o [índice local de PRDs](docs/prd/PRD-00-visao-geral.md). Esta adoção adapta o SGO-Argus e atualiza somente o processo de desenvolvimento; contratos, restrições de domínio e gates locais continuam válidos.
+
+- PRD/RF/aceite + SDD/SpecDD aprovado para o recorte + tarefa verificável antes de implementar. Pacote/onda deve estar vinculado ao PRD; não renumerar specs existentes.
+- Branch/worktree por PRD/recorte para código novo, commits pequenos; preservar dirty/alheio. Transição de branches existentes sem reset/renomeação compulsória. Publicação/merge/limpeza Git não são autorizados por este arquivo.
+- RED→GREEN comportamental, gates locais proporcionais, evidência exata e homologação independente. Docs/FAKE/testes não provam integração/operação. UX/configuração e recuperação fazem parte do aceite.
+- Produto = William; escopo/arquitetura = Arquiteto Revisor; homologação = homologador independente designado. Roteamento usa designação vigente, não IDs/canais históricos abaixo. Aprovação já dada não se repete entre sessões.
+- Nunca overengineering; sem número mínimo artificial de tarefas, novos serviços ou defaults inventados. Infra de teste em Docker isolado; remover somente recursos criados pelo teste ao final e preservar evidências.
+
+Em divergência de **processo** com textos antigos abaixo/snapshots, aplicar a versão2; não usar essa precedência para ignorar segurança, fronteiras ou aceite de domínio. A regra de branch passa a ser explícita por esta solicitação do owner, sem instalar hooks. Atualizar a ADR local de adoção quando a norma mudar.
+### Integração ao conjunto Gen*MCE
+
+Aplicar também as [normas comuns](../GenMCE/docs/NORMAS-COMUNS-GEN-MCE.md) e a adaptação no [workflow local](docs/WORKFLOW-EXECUCAO-PROJETOS.md). Padrões comuns são obrigatórios; decisões internas não criam novos contratos públicos. Mudanças externas exigem ratificação apenas dos pares afetados e ADR nos projetos envolvidos.
+
+Preservar proposta, evidência e decisão de negócio conforme ADRs locais ratificadas. Verify, PDP, autoridade terminal e prova portátil não são sinônimos. Não abrir audience ou assumir consumo de DecisionProposal sem ratificação do produtor e autoridade competente.
+
+<!-- GEN-WORKFLOW-PRD-V2 END -->
+
+# GenDecisions
+
+## Escopo atual
+
+Este repositório começa como documentação. Não adicionar código, dependências,
+serviços ou integrações sem uma entrega autorizada e um plano correspondente.
+
+O GenDecisions é o processo científico que calcula decisões específicas a
+partir de evidência proprietária e governada do GenAKLmm. As únicas
+dependências diretas síncronas permitidas no escopo atual são:
+
+- **GenCore0**: identidade, tenancy, autorização (PDP) — quem pode pedir ou
+  gravar uma decisão, conforme os contratos que forem aprovados. GenCore0,
+  não "GenCore" genérico — é a camada sempre presente (invariante 1 da
+  composição canônica); GenCore1/2 são especializações sem relação com essa
+  autorização;
+- **GenAKLmm**: evidência governada, grafo, precedentes de decisões passadas
+  e armazenamento do Evento de Decisão;
+- **GenLLMGwy**: único caminho para qualquer chamada de modelo — síntese do
+  Decision Memo, extração, classificação.
+
+**GenDecisions nunca toca o GenEvent-Fabric, direto ou indireto.** O
+barramento nunca é consultado para decidir — essa é uma regra do próprio
+ecossistema MCE (`mce-arquitetura-tres-planos-design.md` §3: "o barramento
+não transporta ordens: transporta fatos que já aconteceram"; "não pode ser
+consultado para decidir"), não uma invenção deste projeto. No Passo 9
+("Registrar e aprender"), GenDecisions só chama, de forma síncrona, o Record
+API do **GenAKLmm**; é o GenAKLmm — dono da escrita e do próprio Postgres
+("um banco por projeto", invariante 3) — quem emite o fato ao Event Fabric
+pelo outbox dele, na mesma transação da sua própria escrita. GenDecisions
+nunca emite nada ao Event Fabric diretamente: fazer isso exigiria uma
+transação cruzando dois bancos diferentes, o que o padrão outbox não
+garante. Fundamentação completa (corrigida em 2026-11-21, após RETER da
+homologação independente) em
+[`adr/0001-gendecisions-modulo-funcional-dependencias-sincronas-event-fabric-assincrono.md`](adr/0001-gendecisions-modulo-funcional-dependencias-sincronas-event-fabric-assincrono.md).
+
+Não introduzir dependência direta do MCE original, de RabbitMQ ou Redis.
+**GenCorpChat também não é dependência direta** — a relação é inversa: o
+GenCorpChat consome o GenDecisions (exibe o Decision Memo na experiência de
+chat, Seção 29 do documento-fonte), o GenDecisions não consome o GenCorpChat.
+
+## Fontes canônicas
+
+- `docs/sources/documento-final-v3/` contém os trechos relevantes extraídos
+  do documento-fonte `GenAKLmm-GenCorpChat-GenDecisions-Documento-Final-V3.docx`,
+  com manifesto de origem e hash.
+- Essas cópias registram a origem das decisões, mas não tornam o documento
+  completo (que também especifica GenAKLmm, GenCorpChat e GenLLMGwy) uma
+  dependência de execução deste projeto.
+- Não editar manualmente os trechos em `docs/sources/` para "melhorar" texto,
+  links ou nomenclatura — são cópia de fonte, não interpretação.
+- Conteúdo derivado (architecture.md, design.md, specs/) deve apontar para a
+  fonte; não apresentar arquitetura planejada como implementação comprovada,
+  e não apresentar nenhuma fórmula matemática deste projeto como definitiva
+  enquanto não for validada por um agente especialista — mesma ressalva que o
+  próprio documento-fonte declara para si.
+
+## Comandos canônicos
+
+Este commit não possui runtime nem pacote:
+
+- Instalação, desenvolvimento, build: não aplicáveis.
+- Verificação da spec: `python3 ~/.claude/skills/arquiteto-produtos-mind/scripts/lint_spec.py docs/specs/gendecisions.md`.
+- Verificação das ADRs: `python3 ~/.claude/skills/arquiteto-produtos-mind/scripts/lint_adr.py adr/0001-gendecisions-modulo-funcional-dependencias-sincronas-event-fabric-assincrono.md`.
+- Quando houver código, este projeto segue o workflow canônico comum de
+  [`/Users/wduarte/Projetos DEV/AGENTS.md`](../AGENTS.md) (SpecDD, execução por
+  ondas, RED → GREEN, homologação independente) — ainda não há código.
+
+## Acordos de trabalho
+
+- Ler `PRODUCT.md` antes de alterar escopo.
+- Separar claramente fonte, interpretação, plano, implementação, teste,
+  deploy e homologação.
+- Nenhuma fórmula matemática deste projeto (valor esperado, utilidade,
+  Bayes, valor da informação, risco/reversibilidade, Monte Carlo, confiança)
+  é definitiva enquanto não for calibrada e validada por agente especialista.
+- Não versionar credenciais, `.env`, bancos, logs, snapshots ou artefatos
+  locais.
+- Antes de afirmar que algo está pronto, verificar o arquivo e o comando que
+  sustentam a afirmação.
+
+<!-- GEN-INVESTIGAR-ANTES-DE-ESCALAR BEGIN -->
+## Antes de consultar o Arquiteto
+
+Por determinação de William (09/12/2026), **estude a documentação do projeto e resolva autonomamente dúvidas já respondidas nas fontes antes de perguntar ao Arquiteto**.
+
+- Faça busca dirigida no AGENTS/workflow, STATUS, PRD/SDD do recorte, ADRs e contratos canônicos; confira código/testes quando a pergunta for sobre comportamento implementado. Leia a seção relevante inteira, não conclua só por grep, resumo ou snapshot antigo.
+- Verifique checkout/branch, versão, estado da fonte e decisões já aceitas. Ausência na worktree não prova ausência no projeto; confirme a fonte canônica sem copiar mudanças alheias. Diferencie decisão vigente, proposta e evidência histórica.
+- Aplique a resposta existente e registre a referência na tarefa. Resolva escolhas rotineiras dentro do escopo autorizado; não peça reaprovação nem terceirize ao Arquiteto pesquisa que a própria sessão pode executar.
+- Para fatos/contratos de outro produto, consulte a fonte pública e a sessão responsável diretamente quando autorizado. Não presuma API, claim, owner ou semântica ausentes.
+- Escale somente decisão arquitetural nova, conflito real de fontes vigentes, mudança de fronteira/contrato ou lacuna que impeça continuar com segurança. Informe pergunta objetiva, fontes e revisões examinadas, achado concreto, impacto e recomendação mínima. Diga explicitamente o que não conseguiu verificar.
+- Investigação deve ser proporcional: não ler o repositório inteiro nem pesquisar indefinidamente. Se a fonte necessária estiver inacessível ou houver contradição não resolvida, reporte o impedimento; não invente resposta. Continue trabalho independente já autorizado.
+
+Esta autonomia não substitui aprovações expressamente exigidas, ratificação bilateral ou homologação independente; não amplia escopo nem autoriza ignorar gates. Não criar relatórios extras quando a tarefa/ADR existente já registra as fontes e a decisão.
+<!-- GEN-INVESTIGAR-ANTES-DE-ESCALAR END -->
+
+
+<!-- GEN-GITHUB-SYNC BEGIN -->
+## Sincronização com GitHub
+
+O repositório GitHub correspondente é a cópia remota do histórico versionado local. Após commits do recorte autorizado, enviar a branch correspondente e conferir o SHA remoto. Trabalho em andamento permanece em sua branch; publicar uma branch não homologa nem libera produção. Main recebe somente a consolidação conforme os gates do projeto. Não sobrescrever histórico com force push nem apagar branches remotamente para obter um espelho. Não versionar segredos, .env real, configuração local MCP, bancos, ambientes ou backups. Antes de sincronizar, conferir diff e não misturar trabalho concorrente sem autorização. O arquivo local AGENTS.md e o remoto devem manter as mesmas regras; arquivos ainda não commitados não estão sincronizados.
+<!-- GEN-GITHUB-SYNC END -->

@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gen.mind/gendecisions/objeto-de-decisao.schema.json",
+  "title": "Objeto de Decisão",
+  "description": "Passo 1 do pipeline do GenDecisions (documento-fonte §21). Validado pelo usuário antes de qualquer cálculo; sem isso o pipeline não avança para o Passo 2. HIPÓTESE INICIAL DE ESTRUTURA — ainda não implementado nem revisado por código real; schema proposto por este repositório, não publicado por nenhum dono externo.",
+  "type": "object",
+  "required": [
+    "id",
+    "pergunta",
+    "objetivo_mensuravel",
+    "alternativas_iniciais",
+    "prazo",
+    "responsavel",
+    "criterio_sucesso",
+    "validado_pelo_usuario",
+    "restricoes_governanca"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Identificador único do Objeto de Decisão, estável entre revisões."
+    },
+    "pergunta": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A pergunta de negócio em linguagem natural, como recebida do usuário."
+    },
+    "objetivo_mensuravel": {
+      "type": "string",
+      "minLength": 1,
+      "description": "O que conta como sucesso, de forma mensurável (não vago)."
+    },
+    "restricoes_duras": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Restrições que nenhuma alternativa pode violar (eliminam a alternativa)."
+    },
+    "restricoes_moles": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Preferências que penalizam, mas não eliminam, uma alternativa."
+    },
+    "alternativas_iniciais": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" },
+      "description": "Alternativas conhecidas antes do Passo 5 (Gerar alternativas) refiná-las/completá-las."
+    },
+    "incognitas": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "O que ainda não se sabe e que a evidência (Passo 2-3) deve tentar cobrir."
+    },
+    "prazo": {
+      "type": "string",
+      "format": "date",
+      "description": "Data-limite para a decisão."
+    },
+    "responsavel": {
+      "type": "string",
+      "description": "Identidade (do GenCore0) de quem responde pela decisão."
+    },
+    "criterio_sucesso": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Como se saberá, depois, se a decisão foi boa — alimenta o Passo 9 (Registrar e aprender)."
+    },
+    "restricoes_governanca": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Restrições herdadas do motor de regras do GenAKLmm (confidencialidade, consentimento, propósito) que já valem no Passo 1, antes de qualquer recuperação de evidência."
+    },
+    "validado_pelo_usuario": {
+      "type": "boolean",
+      "const": true,
+      "description": "Deve ser verdadeiro para o pipeline avançar ao Passo 2; um Objeto com este campo ausente ou falso é o estado 'inválido' do spec (docs/specs/gendecisions.md §5)."
+    }
+  },
+  "additionalProperties": false
+}

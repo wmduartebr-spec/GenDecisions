@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gen.mind/gendecisions/evento-de-decisao.schema.json",
+  "title": "Evento de Decisão",
+  "description": "Nó gravado no grafo do GenAKLmm no Passo 9 (documento-fonte §21: 'Registrar e aprender'), via Record API do GenAKLmm. Correção de 2026-11-21: é o GenAKLmm, dono desta escrita e do próprio Postgres, quem emite o fato correspondente ao GenEvent-Fabric pelo outbox dele, na mesma transação da sua própria escrita — GenDecisions nunca emite nada ao Event Fabric diretamente (docs/architecture.md §4; adr/0001-...md). Este schema descreve o nó como GenDecisions o envia/lê via Record API, não o payload do Event Fabric. HIPÓTESE INICIAL DE ESTRUTURA — schema proposto por este repositório; GenAKLmm é o dono real do grafo e pode exigir forma diferente quando publicar seu contrato (ver docs/specs/gendecisions.md §13).",
+  "type": "object",
+  "required": [
+    "id",
+    "objeto_de_decisao_id",
+    "alternativa_escolhida",
+    "evidencia_usada_chunk_ids",
+    "valor_esperado_previsto",
+    "resultado_real",
+    "regras_e_versao_de_modelo",
+    "data_registro"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Identificador único do Evento de Decisão no grafo."
+    },
+    "objeto_de_decisao_id": {
+      "type": "string",
+      "description": "Referência ao Objeto de Decisão (objeto-de-decisao.schema.json)."
+    },
+    "alternativa_escolhida": {
+      "type": "string",
+      "description": "Nome da alternativa recomendada no Decision Memo e efetivamente adotada."
+    },
+    "evidencia_usada_chunk_ids": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "chunk_ids do GenAKLmm usados no cálculo (Passo 2-3), para reprodutibilidade."
+    },
+    "valor_esperado_previsto": {
+      "type": "number",
+      "description": "EV(d) calculado no Passo 7, antes de saber o resultado real."
+    },
+    "resultado_real": {
+      "oneOf": [
+        { "type": "number" },
+        { "type": "string", "const": "desconhecido" }
+      ],
+      "description": "Resultado observado depois do fato. 'desconhecido' é o estado válido enquanto o resultado real não chegou (docs/specs/gendecisions.md §5, estado 'desconhecido') — nunca omitir o campo nesse meio-tempo."
+    },
+    "data_resultado_real": {
+      "type": "string",
+      "format": "date",
+      "description": "Quando o resultado real foi registrado; ausente enquanto resultado_real = 'desconhecido'."
+    },
+    "regras_e_versao_de_modelo": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Identidades versionadas de toda regra do motor de regras e todo modelo matemático usado no cálculo (Passo 6-7), exigidas para o critério de aceite do documento-fonte §30: 'cada decisão pode ser refeita a partir do log, com mesmas fontes e regras versionadas'."
+    },
+    "data_registro": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Momento em que este Evento foi gravado no GenAKLmm, reportado pelo Record API dele."
+    },
+    "evento_fabric_emitido": {
+      "type": "boolean",
+      "description": "Campo somente leitura, reportado pelo GenAKLmm: confirma que ele emitiu o fato ao GenEvent-Fabric pelo outbox dele, na mesma transação da própria escrita. GenDecisions nunca grava este campo — só lê o que o GenAKLmm reporta (docs/architecture.md §4)."
+    }
+  },
+  "additionalProperties": false
+}
